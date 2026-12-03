@@ -34,7 +34,7 @@ export const azureBlissPhotos = {
     caption: "Comfort in a private setting",
   },
   photoFive: {
-    src: `${base}IMG_8902.webp`,
+    src: `${base}IMG_8909.webp`,
     alt: "Azure Bliss swimming pool",
     caption: "Enjoy your private swimming pool",
   },
