@@ -35,7 +35,90 @@ const angleBase = "/assets/villas/the-angle-house/";
 const willowBase = "/assets/villas/willow-peak/graded-v1/";
 const casaBase = "/assets/villas/terra-cotta-villa/";
 const slatewoodBase = "/assets/villas/slatewood/";
+const blueHorizonBase = "/assets/villas/blue-horizon/";
 
+const blueHorizon: PropertyCopy = {
+  eyebrow: "4 BHK PRIVATE POOL VILLA · KARJAT",
+  summary:
+    "A spacious 4 BHK private pool villa in Karjat, with mountain views, a gazebo and comfortable spaces for families and groups.",
+  intro:
+    "Blue Horizon by StayWillas is a spacious 4 BHK private pool villa nestled within Tattva Life Society, Karjat. Designed for families and groups seeking a peaceful countryside escape, the villa brings together scenic mountain views, comfortable living spaces and thoughtfully designed indoor and outdoor areas.",
+  detail:
+    "Wake up to the beauty of the surrounding hills, spend your afternoons relaxing by the private swimming pool and enjoy memorable evenings with your loved ones at the gazebo. Surrounded by greenery and the tranquillity of Karjat, Blue Horizon offers the perfect setting to disconnect from the city and reconnect with nature.",
+  locationName: "Tattva Life Society",
+  directions:
+    "Blue Horizon is located within Tattva Life Society, Karjat. Confirm the exact arrival pin and directions with the Stay Willas team before travelling.",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Tattva+Life+Society+Karjat+Maharashtra",
+  featured: [
+    {
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-aerial-exterior-front-view.webp`,
+      alt: "Aerial view of Blue Horizon villa surrounded by greenery",
+    },
+    {
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-with-pool-villa-exterior-and-private-pool.webp`,
+      alt: "Blue Horizon villa exterior and private swimming pool",
+    },
+    {
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-with-pool-outdoor-gazebo-seating-area.webp`,
+      alt: "Outdoor gazebo seating area at Blue Horizon",
+    },
+  ],
+  spaces: [
+    {
+      title: "Your private pool",
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-top-view-private-pool.webp`,
+      alt: "Top view of Blue Horizon's private swimming pool",
+      text: "Spend relaxed afternoons beside your own private swimming pool.",
+    },
+    {
+      title: "A gazebo to unwind",
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-with-pool-outdoor-gazebo-seating-area.webp`,
+      alt: "Gazebo seating area overlooking the Karjat landscape",
+      text: "An outdoor space for relaxed gatherings and time together.",
+    },
+    {
+      title: "Comfortable bedrooms",
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-with-pool-bedroom-with-wooden-interiors.webp`,
+      alt: "Blue Horizon bedroom with warm wooden interiors",
+      text: "Four bedrooms arranged across the villa's accommodation floors.",
+    },
+    {
+      title: "Spaces to gather",
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-living-room-with-seating.webp`,
+      alt: "Living room with comfortable seating at Blue Horizon",
+      text: "Enjoy the spacious living hall and an additional upstairs living area.",
+    },
+    {
+      title: "A convenient kitchen",
+      src: `${blueHorizonBase}blue-horizon-villa-in-karjat-with-private-pool-villa-kitchen-interior.webp`,
+      alt: "Kitchen interior at Blue Horizon",
+      text: "Two kitchens provide separate spaces for meal preparation and service.",
+    },
+  ],
+  highlights: [
+    {
+      icon: "pool",
+      title: "A private swimming pool",
+      text: "Enjoy poolside time with your group.",
+    },
+    {
+      icon: "view",
+      title: "Mountain surroundings",
+      text: "Take in the scenic countryside setting of Karjat.",
+    },
+    {
+      icon: "garden",
+      title: "Outdoor gazebo",
+      text: "A dedicated space to relax and gather outdoors.",
+    },
+    {
+      icon: "meals",
+      title: "Two kitchens",
+      text: "A guest kitchen and a separate service kitchen.",
+    },
+  ],
+};
 const angle: PropertyCopy = {
   eyebrow: "3 BEDROOM PRIVATE POOL VILLA · KAMSHET NEAR LONAVALA",
   summary:
@@ -666,6 +749,8 @@ export function getPropertyEditorial(villa: Villa) {
     ? azureBliss
     : villa.slug === "slatewood"
       ? slatewood
+          : villa.slug === "blue-horizon"
+        ? blueHorizon
               : ["casa-de-reva", "terra-cotta-villa"].includes(villa.slug)
                 ? casa
                 : null;
@@ -679,7 +764,9 @@ export function getPropertyEditorial(villa: Villa) {
       ? isSlatewoodLocationOnRequest
         ? "All villas"
         : villa.location.split(",").slice(-2, -1)[0]?.trim() || "All villas"
-      : villa.location.includes("Khopoli")
+      : villa.location.includes("Karjat")
+  ? "Karjat"
+  : villa.location.includes("Khopoli")
   ? "Khopoli"
   : villa.location.includes("Panchgani")
     ? "Panchgani"
