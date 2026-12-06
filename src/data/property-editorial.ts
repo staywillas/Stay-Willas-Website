@@ -40,9 +40,12 @@ const blueHorizonBase = "/assets/villas/blue-horizon/";
 const blueHorizon: PropertyCopy = {
   eyebrow: "4 BHK PRIVATE POOL VILLA · KARJAT",
   summary:
-    "A spacious 4 BHK private pool villa in Karjat, with mountain views, a gazebo and comfortable spaces for families and groups.",
-  intro:
-    "Blue Horizon by StayWillas is a spacious 4 BHK private pool villa nestled within Tattva Life Society, Karjat. Designed for families and groups seeking a peaceful countryside escape, the villa brings together scenic mountain views, comfortable living spaces and thoughtfully designed indoor and outdoor areas.",
+    "A private poolside escape in the scenic hills of Karjat, designed for unhurried moments, beautiful views, and memorable getaways.",
+  intro: `Blue Horizon by StayWillas is a beautiful 4 BHK private pool villa in Karjat, set within the peaceful surroundings of Tattva Life Society. With scenic mountain views and plenty of space to unwind, it’s a lovely place to spend quality time with family and friends.
+
+Spend your afternoons relaxing by the private swimming pool, enjoy a quiet moment in the gazebo, or simply take in the greenery around you. The villa features comfortable bedrooms, spacious living areas and thoughtfully arranged indoor and outdoor spaces.
+
+Whether it’s a family holiday or a weekend getaway, Blue Horizon makes every stay feel special.`,
   detail:
     "Wake up to the beauty of the surrounding hills, spend your afternoons relaxing by the private swimming pool and enjoy memorable evenings with your loved ones at the gazebo. Surrounded by greenery and the tranquillity of Karjat, Blue Horizon offers the perfect setting to disconnect from the city and reconnect with nature.",
   locationName: "Tattva Life Society",
