@@ -91,9 +91,9 @@ export async function generateMetadata({
       "pet friendly villa lonavala",
     ];
   } else if (villa.slug === "canopy-crest") {
-    titleText = "Canopy Crest Khopoli | 4 BHK Pool Villa | Stay Willas";
+    titleText = "Canopy Crest | 4 BHK Villa in Khopoli with Pool | Stay Willas";
     descText =
-      "Book Canopy Crest in Khopoli: a 4 BHK private pool villa for a maximum of 16 guests. Stays from ₹15,000/night; ask about dates and meal options.";
+      "Stay at Canopy Crest, a 4 BHK Villa in Khopoli with Pool for up to 16 guests. Enjoy a private pool, spacious lawn and outdoor gazebo.";
     keywordsList = [
       "staywillas canopy crest khopoli",
       "staywillas canopy crest khopoli premium villa with swimming pool chavani",
