@@ -292,9 +292,9 @@ const canopy: PropertyCopy = {
   eyebrow: "A PRIVATE GETAWAY IN KHOPOLI",
   summary: "A poolside home with four bedrooms and space for the whole group.",
   intro:
-    "A four-bedroom villa in Khopoli for pool days, family catch-ups and an unhurried break with up to 16 guests.",
+  "Looking for a luxury villa in Khopoli with pool? Canopy Crest has four bedrooms and room for up to 16 guests. Bring your family or friends and enjoy a break away from the usual rush.",
   detail:
-    "Gather in the living and dining rooms, head outside to the lawn, or spend the afternoon beside your private swimming pool. Ask the team about meals and accessibility for your group.",
+  "Talk in the living room or share a meal in the dining room. Step out onto the lawn for fresh air. On warm days, cool off in your private swimming pool or sit back and enjoy the quiet. There is room for everyone to relax and enjoy time together. Ask our team about meals and easy access for your group before you book your stay.",
   locationName: "Chavani",
   directions:
     "Follow the exact Canopy Crest property pin in Chavani, Khopoli, to plan your arrival.",
