@@ -450,7 +450,11 @@ export default function PropertyEditorialDetails({
               aria-labelledby="spaces-title"
             >
               <div className={styles.sectionHeading}>
-                <h2 id="spaces-title">Make yourself at home.</h2>
+                <h2 id="spaces-title">
+  {isCanopyCrest
+    ? "Explore Canopy Crest - A Luxury Villa in Khopoli with Pool"
+    : "Make yourself at home."}
+</h2>
                 <p>
                   {property.cottage
                     ? "A closer look at spaces across Willow Peak."
