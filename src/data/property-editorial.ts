@@ -36,7 +36,7 @@ const willowBase = "/assets/villas/willow-peak/graded-v1/";
 const casaBase = "/assets/villas/terra-cotta-villa/";
 const slatewoodBase = "/assets/villas/slatewood/";
 const blueHorizonBase = "/assets/villas/blue-horizon/";
-
+const grandXBase = "/assets/villas/grand-x/";
 const blueHorizon: PropertyCopy = {
   eyebrow: "4 BHK PRIVATE POOL VILLA · KARJAT",
   summary:
@@ -121,6 +121,107 @@ Whether it’s a family holiday or a weekend getaway, Blue Horizon makes every s
       text: "A guest kitchen and a separate service kitchen.",
     },
   ],
+};
+const grandX: PropertyCopy = {
+  eyebrow: "10 BHK LUXURY VILLA · LONAVALA",
+  summary:
+    "A 10-bedroom luxury villa in Lonavala with a private swimming pool, landscaped garden and expansive spaces for family gatherings and group getaways.",
+  intro: `Grand X is a 10 BHK luxury villa in Tungarli, Lonavala, designed for memorable group stays. With 10 bedrooms, each with an attached bathroom, the villa offers comfortable accommodation for families and larger groups.
+
+The property features a private swimming pool beneath a covered canopy, a spacious landscaped garden, a gazebo and multiple indoor entertainment spaces. Guests can enjoy a game of snooker, table tennis, foosball or pool, or simply unwind in the villa's generous living and outdoor areas.
+
+With a standard occupancy of 18 guests and maximum accommodation for up to 27 guests, Grand X brings together space, comfort and entertainment in one private setting.`,
+  detail:
+    "Spend your day by the covered swimming pool, enjoy the landscaped garden and gazebo, or make the most of the villa's dedicated entertainment spaces. From the poker room and pool table to the terrace games area, Grand X offers plenty of ways for your group to spend time together. The villa also features a gym, steam area and dining space overlooking lush greenery.",
+  locationName: "Gold Valley, Tungarli",
+  directions:
+    "Grand X is located in Gold Valley Sector E, Tungarli, Lonavala. From Discover Resort Khandala, continue along the same lane for approximately 200 metres, turn left onto New Tungarli Road and proceed for around 2 km towards Gold Valley Sector E. Take a left and continue to the end of the road. The villa is the second-last property on the right.",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Gold+Valley+Sector+E+Tungarli+Lonavala+Maharashtra",
+  featured: [
+    {
+      src: `${grandXBase}grand-x-khopoli-private-villa-garden.webp`,
+      alt: "Grand X luxury villa and landscaped garden in Lonavala",
+    },
+    {
+      src: `${grandXBase}grand-x-covered-swimming-pool.webp`,
+      alt: "Covered private swimming pool at Grand X",
+    },
+    {
+      src: `${grandXBase}grand-x-khopoli-villa-poolside-gazebo.webp`,
+      alt: "Poolside gazebo at Grand X luxury villa",
+    },
+  ],
+  spaces: [
+    {
+      title: "A covered private pool",
+      src: `${grandXBase}grand-x-covered-swimming-pool.webp`,
+      alt: "Private swimming pool beneath the covered canopy at Grand X",
+      text: "Enjoy a private 300 sq ft swimming pool with a transparent canopy and a depth of 5 feet.",
+    },
+    {
+      title: "Spacious bedrooms",
+      src: `${grandXBase}grand-x-bedroom-interior.webp`,
+      alt: "Bedroom interior at Grand X luxury villa",
+      text: "Ten bedrooms, each with an attached bathroom, offer comfortable accommodation for your group.",
+    },
+    {
+      title: "Comfortable bedroom spaces",
+      src: `${grandXBase}grand-x-bedroom-balcony-view.webp`,
+      alt: "Grand X bedroom with balcony and scenic views",
+      text: "Select bedrooms feature balconies overlooking the surrounding hills and garden.",
+    },
+    {
+      title: "Dining together",
+      src: `${grandXBase}grand-x-dining-area.webp`,
+      alt: "Dining area at Grand X with views of lush greenery",
+      text: "A spacious dining area with a long wooden table, café-style counter and views of the greenery.",
+    },
+    {
+      title: "A garden to unwind",
+      src: `${grandXBase}grand-x-khopoli-private-villa-garden.webp`,
+      alt: "Landscaped garden at Grand X luxury villa",
+      text: "Explore approximately 3,000 sq ft of landscaped garden with a fountain, outdoor seating and space for activities.",
+    },
+    {
+      title: "Poolside gazebo",
+      src: `${grandXBase}grand-x-khopoli-villa-poolside-gazebo.webp`,
+      alt: "Outdoor gazebo and seating beside the pool at Grand X",
+      text: "A dedicated outdoor seating space for relaxed afternoons and time together.",
+    },
+    {
+      title: "Thoughtful bathroom spaces",
+      src: `${grandXBase}grand-x-villa-bathroom-vanity.webp`,
+      alt: "Bathroom vanity at Grand X",
+      text: "Each of the ten bedrooms has an attached bathroom.",
+    },
+  ],
+  highlights: [
+    {
+      icon: "pool",
+      title: "Private covered swimming pool",
+      text: "A 300 sq ft pool with a transparent canopy and 5 ft depth.",
+    },
+    {
+      icon: "garden",
+      title: "Expansive landscaped garden",
+      text: "Approximately 3,000 sq ft of greenery, gazebo seating and outdoor spaces.",
+    },
+    {
+      icon: "view",
+      title: "A 10-bedroom villa",
+      text: "Ten bedrooms, each with an attached bathroom.",
+    },
+    {
+      icon: "meals",
+      title: "Meals available",
+      text: "Breakfast, lunch, high tea and dinner options, with vegetarian and non-vegetarian meals.",
+    },
+  ],
+  photoNote:
+    "Photographs show selected bedrooms, bathrooms, dining and outdoor spaces at Grand X.",
+  houseRulesNote:
+    "Loud parties and events are not permitted. Smoking is allowed only in designated outdoor areas; indoor smoking and chewing tobacco are prohibited. Pets are not allowed. Daily cleaning is compulsory. Guests must follow the permitted occupancy limits, report any damage and secure doors and windows. Please confirm all house rules with the booking team before arrival.",
 };
 const angle: PropertyCopy = {
   eyebrow: "3 BEDROOM PRIVATE POOL VILLA · KAMSHET NEAR LONAVALA",
@@ -753,8 +854,10 @@ export function getPropertyEditorial(villa: Villa) {
     : villa.slug === "slatewood"
       ? slatewood
           : villa.slug === "blue-horizon"
-        ? blueHorizon
-              : ["casa-de-reva", "terra-cotta-villa"].includes(villa.slug)
+  ? blueHorizon
+  : villa.slug === "grand-x"
+    ? grandX
+    : ["casa-de-reva", "terra-cotta-villa"].includes(villa.slug)
                 ? casa
                 : null;
   const isSlatewoodPreview = villa.id === SLATEWOOD_PREVIEW_ID;
