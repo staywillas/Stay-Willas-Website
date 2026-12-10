@@ -416,10 +416,12 @@ export default function PropertyEditorialDetails({
               aria-labelledby="about-title"
             >
               <h2 id="about-title">
-                A little space.
-                <br />
-                <em>A lot of togetherness.</em>
-              </h2>
+  {villa.slug === "grand-x"
+    ? "A luxury villa in Lonavala."
+    : "A little space."}
+  <br />
+  <em>A lot of togetherness.</em>
+</h2>
               <p className={styles.intro}>{property.intro}</p>
               <p>{property.detail}</p>
               <div className={styles.highlights}>
