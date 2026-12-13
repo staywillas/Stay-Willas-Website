@@ -3860,7 +3860,7 @@ export const blogsData: BlogPost[] = [
     ],
     readTime: "5 min read",
     date: "2026-12-13",
-    image: "/images/hero-villa.webp",
+    image: "/images/best-places-to-visit-near-imagica.png",
     imageAlt: "Private villa stay near Imagica in Khopoli",
       featuredVillaSlugs: ["canopy-crest"],
     intro: "Most people visit Imagica near Khopoli but never explore the major attractions nearby. There are plenty of places to explore in the surrounding region. From scenic waterfalls to picturesque viewpoints, you have plenty to explore. This blog post will cover some of the best places to visit near Imagica.",
@@ -3913,7 +3913,7 @@ export const blogsData: BlogPost[] = [
       {
         heading: "Where to Stay Near Imagica?",
         paragraphs: [
-          "If you're planning to explore Imagica and nearby attractions, extending your visit into a weekend getaway can make the experience even more enjoyable. Canopy Crest, our 4BHK private pool villa in Khopoli, is an excellent option for families and groups of up to 16 guests.",
+          "If you're planning to explore Imagica and nearby attractions, extending your visit into a weekend getaway can make the experience even more enjoyable. Canopy Crest, our <a href=\"/villa/canopy-crest\">4BHK private pool villa in Khopoli</a>, is an excellent option for families and groups of up to 16 guests.",
           "Located approximately 15 minutes from Imagica, it features a private swimming pool, expansive lawn, poolside relaxation spaces and indoor games.",
           "After a day of rides, sightseeing and exploring, return to your own private space to unwind, enjoy a meal and spend quality time together."
         ]
