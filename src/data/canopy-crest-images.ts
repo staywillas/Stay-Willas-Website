@@ -9,12 +9,12 @@ const base = "/assets/villas/canopy-crest/refresh/";
 export const canopyCrestPhotos = {
   hero: {
     src: `${base}drone-villa-pool.webp`,
-    alt: "Aerial view of Canopy Crest villa, private pool and surrounding hills",
+    alt: "Aerial view of Canopy Crest private pool villa in Khopoli, surrounded by lush greenery",
     caption: "Canopy Crest from above",
   },
   poolAerial: {
     src: `${base}drone-pool-side.webp`,
-    alt: "Canopy Crest private pool beside the villa, seen from above",
+    alt: "Aerial-side view of Canopy Crest private swimming pool beside the villa, with lush greenery surrounding the property",
     caption: "Private pool and villa",
   },
   overhead: {
