@@ -19,7 +19,7 @@ export const canopyCrestPhotos = {
   },
   overhead: {
     src: `${base}drone-overhead-estate.webp`,
-    alt: "Overhead view of Canopy Crest villa, lawn and swimming pool",
+    alt: "Overhead aerial view of Canopy Crest villa in Khopoli, featuring a private swimming pool, landscaped lawn and gazebo surrounded by greenery",
     caption: "The villa and its grounds",
   },
   exterior: {
