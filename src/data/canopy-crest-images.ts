@@ -24,7 +24,7 @@ export const canopyCrestPhotos = {
   },
   exterior: {
     src: `${base}villa-front.webp`,
-    alt: "Front of Canopy Crest villa with its garden and private pool in Khopoli",
+    alt: "Front exterior of Canopy Crest private pool villa in Khopoli, featuring a landscaped lawn, palm trees and swimming pool",
     caption: "Villa frontage",
   },
   poolDay: {
