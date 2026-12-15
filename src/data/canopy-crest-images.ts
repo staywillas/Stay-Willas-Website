@@ -29,42 +29,42 @@ export const canopyCrestPhotos = {
   },
   poolDay: {
     src: `${base}pool-and-lawn-day.webp`,
-    alt: "Canopy Crest swimming pool with garden seating and lawn",
+    alt: "Private swimming pool at Canopy Crest villa in Khopoli, with a flamingo float, poolside seating and a lush green garden",
     caption: "Pool and lawn",
   },
   lawnEvening: {
     src: `${base}lawn-seating-evening.webp`,
-    alt: "Outdoor seating on the Canopy Crest lawn in the evening",
+    alt: "Canopy Crest private pool villa in Khopoli featuring a spacious lawn, outdoor dining and poolside seating at dusk",
     caption: "Evening on the lawn",
   },
   livingDining: {
     src: `${base}living-dining-room.webp`,
-    alt: "Canopy Crest living and dining area with seating for a group",
+    alt: "Canopy Crest villa in Khopoli featuring a spacious living and dining area with comfortable sofas, a dining table and modern interiors",
     caption: "Living and dining",
   },
   bedroom: {
     src: `${base}bedroom.webp`,
-    alt: "Canopy Crest bedroom with large windows looking onto the garden",
+    alt: "Canopy Crest villa in Khopoli featuring a comfortable bedroom with a king-size bed, large windows overlooking greenery and elegant interiors",
     caption: "A bright bedroom",
   },
   bathroom: {
     src: `${base}bathroom.webp`,
-    alt: "Canopy Crest bathroom with a glass shower and bathtub",
+    alt: "Modern bathroom at Canopy Crest villa in Khopoli, featuring a glass-enclosed shower, stylish countertop washbasin and bathtub",
     caption: "Bathroom",
   },
   kitchen: {
     src: `${base}kitchen.webp`,
-    alt: "Canopy Crest kitchen with counter space and built-in cabinets",
+    alt: "Modern kitchen at Canopy Crest private pool villa in Khopoli, featuring wooden cabinets, a black granite countertop and refrigerator",
     caption: "Kitchen",
   },
   gazebo: {
     src: `${base}gazebo-games.webp`,
-    alt: "Open-sided Canopy Crest gazebo with outdoor seating and games",
+    alt: "Open-sided gazebo with traditional charpoy seating and tables at Canopy Crest, a private pool villa in Khopoli surrounded by greenery",
     caption: "Gazebo and games",
   },
   valley: {
     src: `${base}drone-valley-villa.webp`,
-    alt: "Canopy Crest villa in a green valley surrounded by the Sahyadri hills",
+    alt: "Aerial view of Canopy Crest private pool villa in Khopoli, nestled in a lush green valley with a swimming pool, gazebo and landscaped grounds",
     caption: "A green valley setting",
   },
 } satisfies Record<string, CanopyCrestPhoto>;
