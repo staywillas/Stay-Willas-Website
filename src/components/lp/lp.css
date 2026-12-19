@@ -12,7 +12,7 @@
   body {
     background-color: #F5F2EA;
     color: #1A1A1A;
-    overflow-x: hidden;
+    overflow-x: clip; /* "hidden" would make body a scroll box and stop the header sticking */
     max-width: 100vw;
     width: 100%;
   }
@@ -82,3 +82,59 @@ a, button, input, select, textarea, [role="button"] {
   .lp-mark-label { left: 8px; padding: 5px 6px; font-size: 7px; }
   .lp-mark-logo { right: 8px; width: 78px; padding: 3px 5px; }
 }
+
+/* Train section (station-journey.tsx). Plays once when data-st turns "in" and again for each villa picked (data-picked),
+   never loops. Every rule here only adds motion to the finished picture, so without it nothing is missing.
+   --st-seg is the time per line, slow enough to make out the train and the car; --st-step (0, 1, 2) is set on each step. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-st] { --st-seg: 1600ms; }
+  [data-picked] { --st-seg: 1200ms; }
+  .lp-st-rail, .lp-st-ride, .lp-st-dot, .lp-st-ring, .lp-st-label, .lp-st-text { --st-at: calc(var(--st-step) * var(--st-seg)); }
+  .lp-st-rail, .lp-st-ride { --st-off: inset(0 0 100% 0); --st-move: 0 100%; }
+  @media (width >= 48rem) {
+    .lp-st-rail, .lp-st-ride { --st-off: inset(0 100% 0 0); --st-move: 100% 0; }
+  }
+  [data-st="pre"] .lp-st-rail { clip-path: var(--st-off); }
+  [data-st="pre"] :is(.lp-st-label, .lp-st-text) { opacity: 0.55; }
+
+  /* Same easing for the line and the icon, so the icon stays on the tip. */
+  :is([data-st="in"], [data-picked]) .lp-st-rail { animation: lp-st-draw var(--st-seg) ease-in-out var(--st-at) backwards; }
+  :is([data-st="in"], [data-picked]) .lp-st-ride {
+    animation: lp-st-move var(--st-seg) ease-in-out var(--st-at), lp-st-show var(--st-seg) linear var(--st-at);
+  }
+  :is([data-st="in"], [data-picked]) .lp-st-dot { animation: lp-st-pulse 450ms ease-out var(--st-at); }
+  :is([data-st="in"], [data-picked]) .lp-st-ring { animation: lp-st-ring 900ms ease-out var(--st-at); }
+  :is([data-st="in"], [data-picked]) .lp-st-text,
+  [data-st="in"] .lp-st-label { animation: lp-st-light 450ms ease-out var(--st-at) backwards; }
+}
+@keyframes lp-st-draw { from { clip-path: var(--st-off); } to { clip-path: inset(0); } }
+@keyframes lp-st-move { to { translate: var(--st-move); } }
+@keyframes lp-st-show { 8%, 92% { opacity: 1; } }
+@keyframes lp-st-pulse { 50% { scale: 1.6; } }
+@keyframes lp-st-ring { from { opacity: 0.6; } to { scale: 2.4; opacity: 0; } }
+@keyframes lp-st-light { from { opacity: 0.55; } }
+
+/* Reviews row (reviews-marquee.tsx): a plain sideways scroller until the script takes over and sets data-moving. */
+.lp-reviews-row { margin-inline: auto; max-width: 1600px; overflow-x: auto; padding: 8px 4px 8px 20px; }
+.lp-reviews-track { display: flex; margin-inline: auto; width: max-content; }
+.lp-reviews-row[data-moving] {
+  --lp-fade: clamp(20px, 9vw, 120px);
+  overflow: hidden; padding-inline: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--lp-fade), #000 calc(100% - var(--lp-fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--lp-fade), #000 calc(100% - var(--lp-fade)), transparent);
+}
+.lp-reviews-row[data-moving]:active { cursor: grabbing; }
+.lp-reviews-row[data-moving] .lp-reviews-track { margin-inline: 0; will-change: transform; }
+
+/* Reading-progress line of the dark desktop bar (header-rail.tsx). */
+.lp-header-progress { display: none; }
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-header-progress {
+      display: block; transform-origin: left;
+      animation: lp-header-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes lp-header-progress { from { transform: scaleX(0); } }

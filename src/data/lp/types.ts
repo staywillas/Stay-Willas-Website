@@ -40,6 +40,8 @@ export type LpReview = {
   city?: string;
   villa: string;
   text: string;
+  /** Exact words from `text` (first letter may be capitalised). Gives the review a full-height card. */
+  headline?: string;
   photo?: string;
   segment?: string;
 };
@@ -68,8 +70,6 @@ export type LpPageConfig = {
   meta: { title: string; description: string };
   /** Short label used in lead notes and on the thank-you page. */
   leadLabel: string;
-  /** Combined Google rating of this page's villas; without it the header shows no rating. */
-  googleRating?: { value: string; count: string; /** Set when the rating covers one villa only. */ villa?: string };
   hero: {
     h1: string;
     subheading: string;

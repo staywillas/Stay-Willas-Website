@@ -15,14 +15,17 @@ export const villasNearKarjat: LpPageConfig = {
   },
   leadLabel: "Near Karjat",
   // Canopy Crest only, 2026-12-19 (4.6 from 15 reviews). Nieevant has no Google listing.
-  // When updating, also change the trust chip and the reviews heading below.
-  googleRating: { value: "4.6", count: "15", villa: "Canopy Crest" },
+  // Shown in the trust chip and the reviews heading below: update both.
   hero: {
     h1: "Private Pool Villas near Karjat, Your Closest Weekend Escape from Mumbai",
     subheading:
       "In Khopoli, ~2 hrs from Mumbai · For groups up to 16 · Pool parties, birthdays & family getaways · From ₹15,000/night",
     // Kept apart from the card photos (shared.ts) and the promo photo so no photo shows twice.
-    photos: [canopyCrestPhotos.poolDay, nieevantPhotos.sunset, canopyCrestPhotos.valley].map(({ src, alt }) => ({ src, alt })),
+    // The sunset photo is cropped above the logo in its corner, which the hero would cut in half.
+    photos: [
+      { src: "/assets/lp/nieevant-sunset.webp", alt: nieevantPhotos.sunset.alt },
+      ...[canopyCrestPhotos.poolDay, canopyCrestPhotos.valley].map(({ src, alt }) => ({ src, alt })),
+    ],
     trustChips: ["⭐ Canopy Crest 4.6 on Google", "~2 hrs from Mumbai", "Book direct, 0% platform fee", "Caretaker on site"],
   },
   form: {
@@ -90,12 +93,12 @@ export const villasNearKarjat: LpPageConfig = {
       // Source: Canopy Crest Google Business Profile, owner screenshots, 2026-12-19 (all six are 5-star).
       // Guests' own wording; "…" marks a cut.
       reviews: [
+        { name: "Nir", villa: "Canopy Crest", headline: "What we loved the most was the food!", text: "We had an amazing stay at Canopy Crest Villa! … But what we loved the most was the food! All 4 meals were absolutely delicious, full of flavour, and just perfect." },
         { name: "Shaavez", villa: "Canopy Crest", segment: "Birthday", text: "We stayed at Canopy Crest … to celebrate my friend’s birthday, and the villa and our overall stay were amazing and hassle-free. … the swimming pool was amazing and clean…" },
-        { name: "Nir", villa: "Canopy Crest", text: "We had an amazing stay at Canopy Crest Villa! … But what we loved the most was the food! All 4 meals were absolutely delicious, full of flavour, and just perfect." },
-        { name: "Tejaswi", villa: "Canopy Crest", text: "The spacious lawn, gazebo, and terrace offer stunning panoramic views of the Sahyadri mountains from every side. The food was delicious and tasted just like home-cooked meals." },
+        { name: "Subhash", villa: "Canopy Crest", text: "Very good villa I think everyone atleast visit one time." },
+        { name: "Tejaswi", villa: "Canopy Crest", headline: "Stunning panoramic views", text: "The spacious lawn, gazebo, and terrace offer stunning panoramic views of the Sahyadri mountains from every side. The food was delicious and tasted just like home-cooked meals." },
         { name: "Nilam", villa: "Canopy Crest", text: "We had such a wonderful stay at the villa! ❤️ The place was beautiful, clean, comfortable, and had such a peaceful and welcoming atmosphere." },
         { name: "Manasi", villa: "Canopy Crest", text: "The property is ultimate LUXURY! … The cleanliness & every aspect is top-notch. Lovely host, highly recommended." },
-        { name: "Subhash", villa: "Canopy Crest", text: "Very good villa I think everyone atleast visit one time." },
       ],
     },
     {
@@ -113,7 +116,7 @@ export const villasNearKarjat: LpPageConfig = {
       steps: [
         "Share your dates, group size and occasion",
         "Get the exact price, photos and party add-on options on WhatsApp",
-        "Pay the advance (50%, or 100% on peak dates) and your villa is confirmed",
+        "Pay the advance and your villa is confirmed",
       ],
     },
     {

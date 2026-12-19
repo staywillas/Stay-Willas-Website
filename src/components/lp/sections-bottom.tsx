@@ -1,6 +1,6 @@
 "use client";
 
-import { Car, Check, MapPin, Phone, Plus, Star, TrainFront } from "lucide-react";
+import { Car, Check, MapPin, Phone, Plus, TrainFront } from "lucide-react";
 import Image from "./lp-image";
 import { LP_CONTACT } from "@/data/lp/shared";
 import type { LpPageConfig, LpSection, LpSlug } from "@/data/lp/types";
@@ -8,9 +8,11 @@ import LeadForm from "./lead-form";
 import { CallLink, WhatsAppLink } from "./lp-links";
 import {
   LpIcon, WhatsAppGlyph, lpBtnOutlineNight, lpBtnWhatsApp, lpBtnWhatsAppLight, lpChip, lpContainer, lpDisplay,
-  lpEyebrow, lpEyebrowNight, lpFocus, lpFocusNight, lpH2, lpLabel, lpLinkNight, lpNumeral, lpPhoto, lpRuled,
+  lpEyebrow, lpEyebrowNight, lpFocus, lpFocusNight, lpH2, lpLabel, lpLinkNight, lpPhoto, lpRuled,
   lpSection, lpSmall, lpSplit, lpSplitBody, lpSplitHead,
 } from "./lp-ui";
+
+export { LpReviews } from "./reviews-marquee";
 
 /*
  * Lower-half sections of the /lp ad landing pages (offer strip down to the
@@ -25,8 +27,6 @@ type SectionProps<T extends LpSection["type"]> = {
 
 /** Data CTAs carry a leading "💬"; the button renders the WhatsApp glyph instead. */
 const ctaLabel = (cta: string) => cta.replace(/^💬\s*/u, "");
-/** Headings like "⭐ [4.x] from [X] Google reviews": the stars are drawn separately. */
-const stripStar = (text: string) => text.replace(/^⭐\s*/u, "");
 
 function WhatsAppCta({
   page,
@@ -52,22 +52,6 @@ function WhatsAppCta({
       <WhatsAppGlyph />
       {ctaLabel(label)}
     </WhatsAppLink>
-  );
-}
-
-/** Five stars, filled to match `rating` (e.g. 4.3 fills the fifth star 30%). */
-function Stars({ className = "", size = 14, rating = 5 }: { className?: string; size?: number; rating?: number }) {
-  return (
-    <span aria-hidden="true" className={`flex gap-0.5 ${className}`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className="relative shrink-0" style={{ width: size, height: size }}>
-          <Star size={size} fill="currentColor" strokeWidth={0} className="absolute inset-0 text-[var(--lp-line)]" />
-          <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: size * Math.min(1, Math.max(0, rating - i)) }}>
-            <Star size={size} fill="currentColor" strokeWidth={0} className="max-w-none text-[var(--lp-gold)]" />
-          </span>
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -126,54 +110,6 @@ export function LpFeatures({ page, section }: SectionProps<"features">) {
           )}
         </div>
       </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- Reviews */
-
-export function LpReviews({ section }: SectionProps<"reviews">) {
-  // "[4.x] from [X] Google reviews" → big numeral "[4.x]" + label "from [X] Google reviews".
-  const heading = stripStar(section.heading);
-  const split = heading.match(/^(\S+)\s+(.+)$/);
-  const rating = split?.[1] ?? heading;
-  const rest = split?.[2] ?? "";
-  return (
-    <section className={`bg-[var(--lp-sunk)] ${lpSection}`} data-lp-section="reviews">
-      <div className={lpContainer}>
-        <h2 className="flex items-end gap-4 lg:gap-5">
-          <span className={lpNumeral}>{rating}</span>
-          {rest && (
-            <span className="flex flex-col gap-2 pb-0.5 lg:pb-1.5">
-              <Stars rating={parseFloat(rating) || 5} />
-              <span className={lpLabel}>{rest}</span>
-            </span>
-          )}
-        </h2>
-      </div>
-      <ul
-        className="mx-auto mt-8 flex w-full max-w-[1200px] snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:scroll-px-8 sm:px-8 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
-        aria-label="Guest reviews"
-      >
-        {section.reviews.map((review, index) => (
-          <li key={index} className="flex w-[84%] shrink-0 snap-start rounded-xs bg-[var(--lp-surface)] p-6 sm:w-[360px] lg:w-auto">
-            <figure className="flex w-full flex-col">
-              <blockquote className={`${lpDisplay} line-clamp-6 flex-1 text-[17px] leading-[26px] text-[var(--lp-ink)] lg:text-lg lg:leading-7`}>
-                {review.text}
-              </blockquote>
-              <figcaption className="mt-6 flex items-start justify-between gap-3 border-t border-[var(--lp-line)] pt-4">
-                <span className="min-w-0">
-                  <span className="block text-sm font-medium leading-5 text-[var(--lp-ink)]">
-                    {review.city ? `${review.name}, ${review.city}` : review.name}
-                  </span>
-                  <span className="block text-[13px] leading-5 text-[var(--lp-muted)]">Stayed at {review.villa}</span>
-                </span>
-                {review.segment && <span className={`${lpLabel} shrink-0 pt-0.5`}>{review.segment}</span>}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -379,7 +315,7 @@ export function LpFaq({ section }: SectionProps<"faq">) {
     })),
   };
   return (
-    <section className={lpSection} data-lp-section="faq">
+    <section id="faq" className={`scroll-mt-11 ${lpSection}`} data-lp-section="faq">
       <div className={`${lpContainer} ${lpSplit}`}>
         <div className={lpSplitHead}>
           <h2 className={lpH2}>{section.heading}</h2>

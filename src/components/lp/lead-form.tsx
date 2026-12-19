@@ -104,7 +104,7 @@ export default function LeadForm({
   villaName?: string;
   /** Hero card on desktop: one field per row. */
   stackOnDesktop?: boolean;
-  /** Renders the submit button into this element instead (the popup's sticky footer). */
+  /** Renders the buttons into this element instead (the popup's sticky footer). */
   submitSlot?: HTMLElement | null;
 }) {
   const page = getLpPage(slug)!;
@@ -230,7 +230,7 @@ export default function LeadForm({
       form={submitSlot ? formId : undefined}
       disabled={submitting}
       aria-busy={submitting}
-      className={`${lpBtnPrimary} h-13! w-full`}
+      className={`${lpBtnPrimary} h-13! w-full ${surface === "popup" ? "px-2! max-[429px]:tracking-[0.06em]!" : ""}`}
     >
       {submitting ? (
         <>
@@ -238,10 +238,19 @@ export default function LeadForm({
           Checking…
         </>
       ) : (
-        page.form.button
+        surface === "popup" ? "Submit & Get Price" : page.form.button
       )}
     </button>
   );
+  // The popup pairs the submit button with WhatsApp; elsewhere WhatsApp is the text link below.
+  const actions = surface === "popup" ? (
+    <div className="grid grid-cols-[1.6fr_1fr] gap-2">
+      {submitButton}
+      <WhatsAppLink slug={slug} surface="popup_form" message={whatsappMessage} className={`${lpBtnWhatsApp} h-13! w-full gap-1.5! px-2! tracking-[0.06em]!`}>
+        <WhatsAppGlyph /> WhatsApp
+      </WhatsAppLink>
+    </div>
+  ) : submitButton;
 
   return (
     <form
@@ -394,11 +403,11 @@ export default function LeadForm({
         </div>
       )}
 
-      {submitSlot ? createPortal(submitButton, submitSlot) : <div className={page.form.occasions ? "mt-1.5" : "mt-2.5"}>{submitButton}</div>}
+      {submitSlot ? createPortal(actions, submitSlot) : <div className={page.form.occasions ? "mt-1.5" : "mt-2.5"}>{actions}</div>}
 
       <div className="mt-2 grid justify-items-center text-center">
         <p className={`${lpLabel} text-[10px] tracking-[0.12em] max-[389px]:tracking-[0.05em]`}>{LP_CONTACT.replyPromise}</p>
-        <p className="text-[13px]">
+        {surface !== "popup" && <p className="text-[13px]">
           <WhatsAppLink
             slug={slug}
             surface={`${surface}_form`}
@@ -407,7 +416,7 @@ export default function LeadForm({
           >
             <WhatsAppGlyph size={15} /> or Chat on WhatsApp
           </WhatsAppLink>
-        </p>
+        </p>}
       </div>
     </form>
   );

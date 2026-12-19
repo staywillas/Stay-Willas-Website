@@ -11,10 +11,11 @@ export const LP_CONTACT = {
   replyPromise: "Reply in 10 mins · No payment needed",
 };
 
-const angle = "/assets/villas/the-angle-house/";
 const willow = "/assets/villas/willow-peak/";
 const azure = "/assets/villas/azure-bliss/";
 const grandX = "/assets/villas/grand-x/";
+/** Photos used only on the /lp pages, resized from the client's originals. */
+const lp = "/assets/lp/";
 
 export const LP_VILLAS = {
   angleHouse: {
@@ -29,9 +30,12 @@ export const LP_VILLAS = {
     priceNote: "weekday",
     tags: ["Private pool", "Valley view", "BBQ", "Pet-friendly"],
     photos: [
-      { src: `${angle}gallery-2.webp`, alt: "The Angle House private pool and angular glass facade in Kamshet, Lonavala" },
-      { src: `${angle}gallery-13.webp`, alt: "Poolside at The Angle House" },
-      { src: `${angle}gallery-18.webp`, alt: "Sunset view from The Angle House balcony" },
+      { src: `${lp}angle-house-pool-evening.webp`, alt: "The Angle House private pool and angular glass facade in the evening, Kamshet, Lonavala" },
+      { src: `${lp}angle-house-pool-lawn.webp`, alt: "The Angle House pool beside the lawn" },
+      { src: `${lp}angle-house-dining-pool.webp`, alt: "The Angle House dining area opening to the pool" },
+      { src: `${lp}angle-house-living-room.webp`, alt: "The Angle House living room with a large sofa" },
+      { src: `${lp}angle-house-bedroom.webp`, alt: "The Angle House bedroom with tall windows" },
+      { src: `${lp}angle-house-deck-sunset.webp`, alt: "The Angle House wooden deck at sunset" },
     ],
     // Sources: live /villa/the-angle-house (base 8 guests, ₹1,000 extra), prisma/seed.ts (prices), property-editorial.ts (pool, pets).
     details: [
@@ -57,6 +61,8 @@ export const LP_VILLAS = {
     photos: [
       { src: `${willow}wp-07.webp`, alt: "Willow Peak A-frame cottages in Kurwande, Lonavala" },
       { src: `${willow}wp-03.webp`, alt: "Private in-room Jacuzzi in a Willow Peak cottage" },
+      { src: `${lp}willow-peak-bedroom.webp`, alt: "Willow Peak cottage bedroom under the sloping wooden ceiling" },
+      { src: `${lp}willow-peak-sit-out.webp`, alt: "Private sit-out beside a Willow Peak cottage" },
       { src: `${willow}wp-02.webp`, alt: "Willow Peak cottages with open mountain views" },
     ],
     // Sources: prisma/seed.ts, faqs.ts, blogs.ts (15 min from central Lonavala).
@@ -80,9 +86,11 @@ export const LP_VILLAS = {
     priceFrom: "From ₹45,000/night",
     tags: ["Big groups", "Covered pool", "Games room"],
     photos: [
-      { src: `${grandX}Grand X garden.webp`, alt: "Grand X lawn and garden in Tungarli, Lonavala" },
+      { src: `${grandX}grand-x-garden-gazebo.webp`, alt: "Grand X lawn and garden gazebo in Tungarli, Lonavala" },
       { src: `${grandX}grand-x-covered-swimming-pool.webp`, alt: "Grand X private covered swimming pool" },
       { src: `${grandX}Grand X Entertainment Room.webp`, alt: "Grand X entertainment room with table tennis" },
+      { src: `${grandX}grand-x-dining-area.webp`, alt: "Grand X dining table set for a large group" },
+      { src: `${grandX}grand-x-bedroom-balcony-view.webp`, alt: "Grand X bedroom with a balcony" },
     ],
     // Source: src/data/property-editorial.ts (Grand X section). No loud parties or pets per its house rules.
     details: [
@@ -105,8 +113,8 @@ export const LP_VILLAS = {
     priceFrom: "From ₹15,000/night",
     priceNote: "up to 12 guests",
     tags: ["Big groups", "Private pool", "Lawn"],
-    // poolDay is the hero's first photo on the Karjat page, so the card uses the side aerial instead.
-    photos: [canopyCrestPhotos.hero, canopyCrestPhotos.poolAerial, canopyCrestPhotos.livingDining].map(({ src, alt }) => ({ src, alt })),
+    // poolDay is one of the hero photos on the Karjat page, so the card uses the side aerial instead.
+    photos: [canopyCrestPhotos.hero, canopyCrestPhotos.poolAerial, canopyCrestPhotos.livingDining, canopyCrestPhotos.bedroom, canopyCrestPhotos.gazebo].map(({ src, alt }) => ({ src, alt })),
     // Sources: live /villa/canopy-crest (4 bed / 5 bath, base 12 + ₹1,200, amenities), live /faq (22x12 ft pool).
     details: [
       "4 bedrooms, 5 bathrooms",
@@ -129,7 +137,11 @@ export const LP_VILLAS = {
     priceNote: "plus taxes",
     // "Celebrations": live listing allows events with advance approval (details line below says so).
     tags: ["Celebrations", "Private pool", "Valley view"],
-    photos: [nieevantPhotos.hero, nieevantPhotos.bedroomOne, nieevantPhotos.grounds].map(({ src, alt }) => ({ src, alt })),
+    photos: [
+      { src: `${lp}nieevant-pool.webp`, alt: "Nieevant private pool overlooking the Khopoli valley" },
+      { src: `${lp}nieevant-balcony.webp`, alt: "Nieevant balcony seating with a view over the valley" },
+      ...[nieevantPhotos.livingRoom, nieevantPhotos.bedroomOne, nieevantPhotos.hero].map(({ src, alt }) => ({ src, alt })),
+    ],
     // Source: live /villa/nieevant-by-stay-willas.
     details: [
       "3 bedrooms, 3 bathrooms",
@@ -153,12 +165,14 @@ export const LP_VILLAS = {
     priceNote: "up to 10 guests",
     tags: ["Private pool", "Mountain views", "Lawn & gazebo", "Bonfire"],
     // Kept apart from the hero and promo photos (villas-in-igatpuri.ts) so no photo shows twice.
+    // The first four fill the photo grid on PC; the second is the tall tile, so keep a portrait photo there.
     photos: [
+      { src: `${azure}IMG_8912.webp`, alt: "Azure Bliss lawn, lit gazebo and villa with its pool at dusk, Igatpuri" },
       { src: `${azure}IMG_8909.webp`, alt: "Azure Bliss private pool lit up in the evening, Igatpuri" },
       { src: `${azure}IMG_8907.webp`, alt: "Azure Bliss living room with a long green sofa and a wall-mounted TV" },
       { src: `${azure}IMG_8893.webp`, alt: "Azure Bliss bedroom with a dark panelled headboard and a garden window" },
-      { src: `${azure}IMG_8874.webp`, alt: "Azure Bliss bedroom with a pink headboard and an arched mirror" },
       { src: `${azure}IMG_8888.webp`, alt: "Covered gazebo with outdoor seating on the Azure Bliss lawn" },
+      { src: `${azure}IMG_8874.webp`, alt: "Azure Bliss bedroom with a pink headboard and an arched mirror" },
     ],
     // Source: live /villa/azure-bliss (3 bed / 3 bath, amenities, base 10 + ₹1,200).
     details: [

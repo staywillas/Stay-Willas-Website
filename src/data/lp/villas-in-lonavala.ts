@@ -13,8 +13,7 @@ export const villasInLonavala: LpPageConfig = {
   },
   leadLabel: "Lonavala",
   // Weighted average, 2026-12-19: Angle House 3.8 (33 reviews) + Willow Peak 4.8 (36) = 4.3 (69). Grand X has no Google listing.
-  // When updating, also change the trust chip and the reviews heading below.
-  googleRating: { value: "4.3", count: "69" },
+  // Shown in the trust chip and the reviews heading below: update both.
   hero: {
     h1: "Private Pool & Jacuzzi Villas in Lonavala",
     subheading:
@@ -70,12 +69,12 @@ export const villasInLonavala: LpPageConfig = {
       // Source: Angle House and Willow Peak Google Business Profiles, owner screenshots, 2026-12-19 (all six are 5-star).
       // Guests' own wording; "…" marks a cut.
       reviews: [
+        { name: "Ashwini", villa: "The Angle House", headline: "Perfect for a relaxing trip", text: "The villa was beautiful, spacious, and well-maintained, making it perfect for a relaxing trip with family or friends. The pool and jacuzzi were definitely the highlights of the stay…" },
         { name: "Kunal", villa: "Willow Peak", text: "Such a nice place for couples and great ambience, cleaning and service is also best 😊" },
-        { name: "Ashwini", villa: "The Angle House", text: "The villa was beautiful, spacious, and well-maintained, making it perfect for a relaxing trip with family or friends. The pool and jacuzzi were definitely the highlights of the stay…" },
-        { name: "Anjali", villa: "Willow Peak", text: "Amazing property! Had a jacuzzi and an exceptional service. … The property was amazing and loved the homestay. Definitely recommend to visit." },
-        { name: "Manasi", villa: "The Angle House", segment: "Family", text: "Loved the experience here! … The booking process was hassle free. The caretaker was also helpful. The food was amazing, will highly recommend to my friends & family." },
         { name: "Shloka", villa: "Willow Peak", text: "The Cottage is good and in between lush greenery. it’s a calm place to relax on your day offs. Highly recommend." },
+        { name: "Manasi", villa: "The Angle House", segment: "Family", headline: "The booking process was hassle free", text: "Loved the experience here! … The booking process was hassle free. The caretaker was also helpful. The food was amazing, will highly recommend to my friends & family." },
         { name: "Ali", villa: "The Angle House", segment: "Family", text: "Villa location are just amazing, room are clean and spacious … Evening view is just amazing from the villa." },
+        { name: "Anjali", villa: "Willow Peak", text: "Amazing property! Had a jacuzzi and an exceptional service. … The property was amazing and loved the homestay. Definitely recommend to visit." },
       ],
     },
     {
@@ -84,7 +83,7 @@ export const villasInLonavala: LpPageConfig = {
       heading: "Planning an anniversary or a surprise?",
       lines: ["Room decor, cake, candlelight dinner by the Jacuzzi."],
       cta: "💬 Plan My Surprise",
-      photo: LP_VILLAS.willowPeak.photos[1],
+      photo: { src: "/assets/lp/willow-peak-jacuzzi-petals.webp", alt: "Willow Peak in-room Jacuzzi with rose petals" },
     },
     {
       type: "steps",
@@ -92,7 +91,7 @@ export const villasInLonavala: LpPageConfig = {
       steps: [
         "Share your dates and group size",
         "Get the exact price and real photos on WhatsApp",
-        "Pay the advance (50%, or 100% on peak dates) and your villa is confirmed",
+        "Pay the advance and your villa is confirmed",
       ],
     },
     {

@@ -7,11 +7,12 @@ import { STATION_ROUTES } from "@/data/lp/station-routes";
 import type { LpSection, LpSlug } from "@/data/lp/types";
 import { trackLpScrollDepth } from "@/lib/lp-tracking";
 import { LP_THEME, lpRoot } from "./lp-ui";
-import { LpHeader, LpHero, LpSelector, LpStickyBar, LpVillas, type LpOpenVilla } from "./sections-top";
+import LpHeaderRail from "./header-rail";
+import { LpHero, LpSelector, LpStickyBar, LpVillas, type LpOpenVilla } from "./sections-top";
 import {
   LpExplore, LpFaq, LpFeatures, LpFinalCta, LpFooter, LpOffer, LpPromo, LpReviews, LpRules, LpSteps,
 } from "./sections-bottom";
-import StationJourney from "./station-journey";
+import StationSection from "./station-journey";
 import type { LpPopupState } from "./villa-popup";
 
 // Closed on load, so its code can wait until the page is ready.
@@ -55,11 +56,11 @@ export default function LpPage({ slug }: { slug: LpSlug }) {
       case "promo": return <LpPromo key={index} page={page} section={section} />;
       case "steps": return <LpSteps key={index} page={page} section={section} />;
       case "explore":
-        // The station journey sits right after "Explore", below the villa cards it links back to.
+        // The train section sits right after "Explore", below the villa cards it links back to.
         return (
           <Fragment key={index}>
             <LpExplore page={page} section={section} />
-            {STATION_ROUTES[slug] && <StationJourney slug={slug} />}
+            {STATION_ROUTES[slug] && <StationSection slug={slug} />}
           </Fragment>
         );
       case "rules": return <LpRules key={index} page={page} section={section} />;
@@ -71,7 +72,7 @@ export default function LpPage({ slug }: { slug: LpSlug }) {
   return (
     // No bottom padding here: the footer itself clears the sticky mobile bar.
     <div className={`${lpRoot} ${LP_THEME[slug] ?? ""}`} data-lp={slug}>
-      <LpHeader page={page} />
+      <LpHeaderRail page={page} onGetPrice={openForm} />
       <main>{page.sections.map(renderSection)}</main>
       <LpFooter slug={slug} />
       <LpStickyBar page={page} onGetPrice={openForm} hidden={popup !== null} />

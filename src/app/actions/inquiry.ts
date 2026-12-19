@@ -89,7 +89,7 @@ export type CaptureBookingLeadResult =
       leadId: string | null;
       /** Honeypot filled or submitted too fast: nothing was saved or emailed. */
       ignored?: true;
-      /** Same phone already sent a lead recently: leadId is that earlier lead; do not fire a conversion. */
+      /** Same phone is over the repeat limit: leadId is its latest lead; do not fire a conversion. */
       duplicate?: true;
       error?: undefined;
     }
@@ -97,7 +97,9 @@ export type CaptureBookingLeadResult =
 
 /** Submissions faster than this after the form mounted are treated as bots. */
 const LP_MIN_FILL_MS = 3000;
-const LP_DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
+/** One phone can send this many /lp leads per window; the daily cap applies on top. */
+const LP_REPEAT_WINDOW_MS = 5 * 60 * 1000;
+const LP_REPEAT_CAP = 3;
 const LP_DAILY_WINDOW_MS = 24 * 60 * 60 * 1000;
 const LP_DAILY_CAP = 5;
 
@@ -191,7 +193,8 @@ export async function captureBookingLead(data: {
         take: LP_DAILY_CAP,
       });
       const latest = recent[0];
-      if (latest && (latest.createdAt.getTime() > now - LP_DUPLICATE_WINDOW_MS || recent.length >= LP_DAILY_CAP)) {
+      const inRepeatWindow = recent.filter((lead) => lead.createdAt.getTime() > now - LP_REPEAT_WINDOW_MS).length;
+      if (latest && (inRepeatWindow >= LP_REPEAT_CAP || recent.length >= LP_DAILY_CAP)) {
         return { success: true, leadId: latest.id, duplicate: true };
       }
     }

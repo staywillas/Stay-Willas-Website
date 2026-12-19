@@ -1,14 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Images, Phone, Users, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ExternalLink, Images, Users, X } from "lucide-react";
 import Image from "./lp-image";
 import { LP_CONTACT } from "@/data/lp/shared";
 import type { LpPageConfig, LpVilla } from "@/data/lp/types";
 import LeadForm from "./lead-form";
-import { CallLink, WhatsAppLink } from "./lp-links";
-import { WhatsAppGlyph, lpBtnOutline, lpBtnWhatsApp, lpEyebrow, lpFocus, lpH3, lpLink, lpPhoto } from "./lp-ui";
+import PhotoViewer from "./photo-viewer";
+import { lpEyebrow, lpFocus, lpH3, lpLink, lpPhoto } from "./lp-ui";
 import { LpPrice, LpSnapGallery, type LpPopupStep } from "./sections-top";
+
+const DESKTOP = "(min-width: 1024px)";
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
 
 /** What the popup shows: a villa (details or form step), or the plain form (sticky bar "Get Price"). */
 export type LpPopupState = { villa: LpVilla | null; step: LpPopupStep } | null;
@@ -35,6 +42,7 @@ export default function VillaPopup({
   const returnFocus = useRef<HTMLElement | null>(null);
   const [footer, setFooter] = useState<HTMLDivElement | null>(null);
   const open = state !== null;
+  const desktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -73,8 +81,10 @@ export default function VillaPopup({
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose}
+      // React also sends the full-screen viewer's close and cancel here; only this dialog's own count.
+      onClose={(event) => event.target === event.currentTarget && onClose()}
       onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         onClose();
       }}
@@ -129,6 +139,7 @@ export default function VillaPopup({
                     photos={villa.photos}
                     sizes="(min-width:1024px) 460px, 100vw"
                     className="aspect-[3/2]"
+                    viewer={PhotoViewer}
                   />
                   <div className="px-5 pb-6 pt-5 lg:px-0 lg:pb-0">
                     <h2 id="lp-popup-title" className={lpH3}>
@@ -179,22 +190,8 @@ export default function VillaPopup({
                     slug={page.slug}
                     surface="popup"
                     villaName={villa?.name}
-                    submitSlot={footer}
+                    submitSlot={desktop ? null : footer}
                   />
-                </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <WhatsAppLink
-                    slug={page.slug}
-                    surface={villa ? `popup_${villa.id}` : "popup"}
-                    message={page.whatsappTemplate({ villa: villa?.name })}
-                    className={`${lpBtnWhatsApp} w-full px-3!`}
-                  >
-                    <WhatsAppGlyph /> WhatsApp
-                  </WhatsAppLink>
-                  <CallLink slug={page.slug} surface="popup" className={`${lpBtnOutline} w-full px-3!`}>
-                    <Phone size={16} strokeWidth={1.5} aria-hidden="true" /> Call
-                  </CallLink>
                 </div>
 
                 {villa && (
@@ -215,13 +212,11 @@ export default function VillaPopup({
           </div>
         </>
       )}
-      {/* Sticky footer: the form's submit button is portalled in here. */}
+      {/* Phones: the form's buttons are portalled in here, always in reach. On desktop they sit in the form. */}
       <div
         ref={setFooter}
         hidden={!state}
-        className={`shrink-0 border-t border-[var(--lp-line)] bg-[var(--lp-surface)] px-5 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 lg:px-6 lg:pb-4 ${
-          showDetails ? "lg:grid lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:[&>*]:col-start-2" : ""
-        }`}
+        className="shrink-0 border-t border-[var(--lp-line)] bg-[var(--lp-surface)] px-5 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 lg:hidden"
       />
     </dialog>
   );

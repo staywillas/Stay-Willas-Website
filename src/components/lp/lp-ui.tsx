@@ -1,6 +1,7 @@
 import {
   Baby, Briefcase, Cake, Car, Flame, Leaf, Mountain, Music, PartyPopper, Bath, Soup, ChefHat, Zap, Heart,
-  Users, Home, CloudRain, Beer, UtensilsCrossed, type LucideIcon,
+  Users, Home, CloudRain, Beer, UtensilsCrossed, Binoculars, Check, Dices, FlameKindling, PawPrint, Trees, WavesLadder,
+  type LucideIcon,
 } from "lucide-react";
 
 /** Shared tokens for the /lp pages ("Sumi & Washi" spec, section 3). Every hex lives here and nowhere else. */
@@ -91,6 +92,32 @@ export function LpIcon({ emoji, className = "" }: { emoji: string; className?: s
     <span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center text-[var(--lp-accent)] ${className}`}>
       {Icon ? <Icon size={22} strokeWidth={1.25} /> : <span className="text-lg">{emoji}</span>}
     </span>
+  );
+}
+
+/** Icons for the villa tags in data/lp/shared.ts; a tag not listed here gets a tick. */
+const TAG_ICONS: Record<string, LucideIcon> = {
+  "Private pool": WavesLadder, "Covered pool": WavesLadder, "Jacuzzi in room": Bath,
+  "Valley view": Binoculars, "Mountain view": Mountain, "Mountain views": Mountain,
+  "Lawn": Trees, "Lawn & gazebo": Trees, "BBQ": Flame, "Bonfire": FlameKindling,
+  "Pet-friendly": PawPrint, "Games room": Dices,
+  "Big groups": Users, "Couples": Heart, "Celebrations": PartyPopper,
+};
+
+/** Highlight tags on the villa cards, each with its icon. */
+export function LpTagList({ tags, className = "" }: { tags: string[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] leading-5 text-[var(--lp-muted)] ${className}`} aria-label="Highlights">
+      {tags.map((tag) => {
+        const Icon = TAG_ICONS[tag] ?? Check;
+        return (
+          <li key={tag} className="flex items-center gap-1.5">
+            <Icon size={15} strokeWidth={1.5} className="shrink-0 text-[var(--lp-accent)]" aria-hidden="true" />
+            {tag}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

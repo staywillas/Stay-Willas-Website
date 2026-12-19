@@ -23,8 +23,8 @@ export const villasInIgatpuri: LpPageConfig = {
     h1: "Private Pool Villa in Igatpuri, with Mountain Views and a Big Lawn",
     subheading: "The whole 3BHK villa for your group · Up to 15 guests · From ₹12,000/night for up to 10",
     photos: [
-      { src: `${azure}IMG_8901.webp`, alt: "Private swimming pool and deck at Azure Bliss, Igatpuri" },
       { src: `${azure}IMG_8887.webp`, alt: "Picnic set out on the Azure Bliss lawn beside the gazebo" },
+      { src: `${azure}IMG_8901.webp`, alt: "Private swimming pool and deck at Azure Bliss, Igatpuri" },
       { src: `${azure}IMG_8881.webp`, alt: "Aerial view of Azure Bliss among trees, with hills behind" },
     ],
     // Sources: Google Maps (drive time, see "explore" below); live /villa/azure-bliss (private pool, no platform fee);
@@ -84,7 +84,7 @@ export const villasInIgatpuri: LpPageConfig = {
       steps: [
         "Share your dates and group size",
         "Get the exact price and real photos on WhatsApp",
-        "Pay the advance (50%, or 100% on peak dates) and your villa is confirmed",
+        "Pay the advance and your villa is confirmed",
       ],
     },
     {
