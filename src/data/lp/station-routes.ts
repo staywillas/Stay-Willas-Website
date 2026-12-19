@@ -11,7 +11,9 @@ import type { LpSlug } from "./types";
  *   Canopy Crest is 18.7101,73.3344, not the 18.7857,73.3444 in schema.ts.
  * - Willow Peak: plus code P9P9+5XW.
  * - Grand X: "Gold Valley Sector E, Tungarli".
- * - Nieevant: no Google listing, and the plot address does not resolve,
+ * - Blue Horizon: the Tattva Life society (19.0125,73.4620, Pinglas), not the villa gate. Checked 2026-12-19.
+ * - Slatewood: left out until the client sends its pin (known only as "Khopoli").
+ * - Nivaant: no Google listing, and the plot address does not resolve,
  *   so its legs are measured to Hatond village (18.6920,73.2559).
  *   Re-check them against the real gate pin before launch.
  * Road times change with traffic: keep the "~".
@@ -125,7 +127,7 @@ export const STATION_ROUTES: Partial<Record<LpSlug, StationRoutes>> = {
     confirmed: true,
     eyebrow: "Coming by train?",
     heading: "From the platform to the pool",
-    intro: "Both villas are in Khopoli. Khopoli station is the closer stop; Karjat has more trains. Pick yours to see the last stretch by road.",
+    intro: "Karjat is the closer stop for Blue Horizon, Khopoli for Canopy Crest and Nivaant. Pick yours to see the last stretch by road.",
     stations: [
       {
         id: "karjat",
@@ -142,6 +144,15 @@ export const STATION_ROUTES: Partial<Record<LpSlug, StationRoutes>> = {
     ],
     villas: [
       {
+        villaId: "blue-horizon",
+        name: "Blue Horizon",
+        area: "Karjat",
+        legs: {
+          karjat: { duration: "~50 min", distance: "21 km" },
+          khopoli: { duration: "~90 min", distance: "41 km" },
+        },
+      },
+      {
         villaId: "canopy-crest",
         name: "Canopy Crest",
         area: "Khopoli",
@@ -151,8 +162,8 @@ export const STATION_ROUTES: Partial<Record<LpSlug, StationRoutes>> = {
         },
       },
       {
-        villaId: "nieevant",
-        name: "Nieevant",
+        villaId: "nivaant",
+        name: "Nivaant",
         area: "Khopoli",
         legs: {
           // Approximate: measured to Hatond village, see note at top.

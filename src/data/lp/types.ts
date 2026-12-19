@@ -11,7 +11,7 @@ export type LpPhoto = { src: string; alt: string };
 
 export type LpVilla = {
   id: string;
-  /** Slug of the full villa page (/villa/[slug]), used for the popup's "more" link and lead notes. */
+  /** Slug of the full villa page on the website (/villa/[slug]). */
   slug: string;
   name: string;
   summary: string;

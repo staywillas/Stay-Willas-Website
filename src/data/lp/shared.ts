@@ -125,12 +125,70 @@ export const LP_VILLAS = {
       "₹1,200/guest above 12 guests",
     ],
   },
-  nieevant: {
+  blueHorizon: {
+    // Tattva Life Society, Karjat: same search as the website. The exact gate pin is unconfirmed.
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tattva+Life+Society%2C+Karjat%2C+Maharashtra",
+    id: "blue-horizon",
+    slug: "blue-horizon",
+    name: "Blue Horizon",
+    summary: "4BHK private pool villa · Tattva Life Society, Karjat",
+    sleeps: "Sleeps up to 12",
+    priceFrom: "From ₹13,000/night",
+    priceNote: "up to 12 guests",
+    tags: ["In Karjat", "Private pool", "Mountain views", "Gazebo"],
+    photos: [
+      { src: `${lp}blue-horizon-villa-pool-wide.webp`, alt: "Blue Horizon villa with its private pool, lawn and gazebo, Karjat" },
+      { src: `${lp}blue-horizon-terrace.webp`, alt: "Blue Horizon terrace with a swing seat and open countryside views" },
+      { src: `${lp}blue-horizon-living-room.webp`, alt: "Blue Horizon living room with red armchairs, an indoor swing and tall windows" },
+      { src: `${lp}blue-horizon-bedroom.webp`, alt: "Blue Horizon bedroom with a wide window over the countryside" },
+      { src: `${lp}blue-horizon-garden-pool.webp`, alt: "Blue Horizon lawn with stepping stones to the pool" },
+    ],
+    // Source: live /villa/blue-horizon (4 bed / 3 bath, base 12, amenities).
+    details: [
+      "4 bedrooms, 3 bathrooms",
+      "Private swimming pool",
+      "Garden gazebo & terrace",
+      "Guest kitchen & service kitchen",
+      "Living hall & upstairs lounge",
+      "No extra charge up to 12 guests",
+    ],
+  },
+  slatewood: {
+    // The client's brochure says Khopoli; the exact address is shared by the team, so this opens the town.
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Khopoli%2C+Maharashtra",
+    id: "slatewood",
+    slug: "slatewood",
+    name: "Slatewood",
+    summary: "3BHK infinity pool villa on a 1.5-acre estate · Khopoli",
+    sleeps: "Sleeps up to 12",
+    priceFrom: "From ₹13,000/night",
+    priceNote: "up to 6 guests",
+    tags: ["Infinity pool", "1.5-acre estate", "Lawn & gazebo"],
+    photos: [
+      { src: `${lp}slatewood-pool-evening.webp`, alt: "Slatewood infinity pool with a black-and-white deck and gazebo at dusk, Khopoli" },
+      { src: `${lp}slatewood-aerial-sunset.webp`, alt: "Slatewood villa, pool and gazebo from above at sunset, with hills behind" },
+      { src: `${lp}slatewood-living-hall.webp`, alt: "Slatewood living hall with sofas, a wall-mounted TV and a dining table" },
+      { src: `${lp}slatewood-bedroom.webp`, alt: "Slatewood bedroom with an orange headboard and a glass door" },
+      { src: `${lp}slatewood-gazebo.webp`, alt: "Covered gazebo with sofas beside the Slatewood pool" },
+      { src: `${lp}slatewood-dining.webp`, alt: "Slatewood dining table beside glass doors to the garden" },
+    ],
+    // Source: live /villas/slatewood (pool, turf, parking, base 6 + ₹1,200).
+    details: [
+      "3 AC bedrooms, all with attached bathrooms",
+      "14 × 22 ft infinity pool, 4.5 ft deep",
+      "Garden, lawn & gazebo",
+      "6 × 35 ft turf",
+      "Kitchenette · parking for 3–4 cars",
+      "₹1,200/guest above 6 guests",
+    ],
+  },
+  // The client spells it "Nivaant"; the website's files and villa slug still say "nieevant".
+  nivaant: {
     // Same pin as src/data/property-editorial.ts.
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Plot%20No.%208%2C%20Nalavade%20Farms%2C%20Hatond%20Village%2C%20Khopoli%2C%20Maharashtra%2C%20India%2C%20410205",
-    id: "nieevant",
+    id: "nivaant",
     slug: "nieevant-by-stay-willas",
-    name: "Nieevant",
+    name: "Nivaant",
     summary: "3BHK private pool villa · Hatond, Khopoli",
     sleeps: "Sleeps up to 15",
     priceFrom: "From ₹19,999/night",
@@ -138,9 +196,11 @@ export const LP_VILLAS = {
     // "Celebrations": live listing allows events with advance approval (details line below says so).
     tags: ["Celebrations", "Private pool", "Valley view"],
     photos: [
-      { src: `${lp}nieevant-pool.webp`, alt: "Nieevant private pool overlooking the Khopoli valley" },
-      { src: `${lp}nieevant-balcony.webp`, alt: "Nieevant balcony seating with a view over the valley" },
-      ...[nieevantPhotos.livingRoom, nieevantPhotos.bedroomOne, nieevantPhotos.hero].map(({ src, alt }) => ({ src, alt })),
+      { src: `${lp}nieevant-pool.webp`, alt: "Nivaant private pool overlooking the Khopoli valley" },
+      { src: `${lp}nieevant-balcony.webp`, alt: "Nivaant balcony seating with a view over the valley" },
+      { src: nieevantPhotos.livingRoom.src, alt: "Nivaant living room with a television, sofa and wide window" },
+      { src: nieevantPhotos.bedroomOne.src, alt: "Nivaant bedroom with a double bed beside a large hillside window" },
+      { src: nieevantPhotos.hero.src, alt: "Drone view of Nivaant on its Khopoli hillside" },
     ],
     // Source: live /villa/nieevant-by-stay-willas.
     details: [

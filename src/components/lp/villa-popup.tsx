@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ExternalLink, Images, Users, X } from "lucide-react";
+import { Images, Users, X } from "lucide-react";
 import Image from "./lp-image";
 import { LP_CONTACT } from "@/data/lp/shared";
 import type { LpPageConfig, LpVilla } from "@/data/lp/types";
@@ -193,20 +193,6 @@ export default function VillaPopup({
                     submitSlot={desktop ? null : footer}
                   />
                 </div>
-
-                {villa && (
-                  <p className="mt-3 text-center">
-                    <a
-                      href={`/villa/${villa.slug}`}
-                      target="_blank"
-                      rel="noopener"
-                      className={`inline-flex min-h-11 items-center gap-1 text-xs text-[var(--lp-muted)] underline decoration-1 underline-offset-4 transition-colors duration-200 hover:text-[var(--lp-ink)] motion-reduce:transition-none ${lpFocus}`}
-                    >
-                      Full villa page <ExternalLink size={12} aria-hidden="true" />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  </p>
-                )}
               </div>
             </div>
           </div>

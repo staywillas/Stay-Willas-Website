@@ -446,9 +446,9 @@ export function LpVillaCard({ page, villa, onOpen }: { page: LpPageConfig; villa
   const [ribbon, ...restTags] = villa.tags;
   const position = page.villas.indexOf(villa) + 1;
   // The WhatsApp label only fits in the wide two-up desktop layout; elsewhere the button is the 48px glyph.
-  const tight = page.villas.length > 2;
-  // Two villas: on desktop each card is half the page, with a strip of more photos and the price beside the name.
-  const duo = page.villas.length === 2;
+  const tight = page.villas.length === 3;
+  // Two or four villas: on desktop each card is half the page, with a strip of more photos and the price beside the name.
+  const duo = page.villas.length % 2 === 0;
   return (
     <article id={villa.id} className="group/card flex scroll-mt-20 flex-col" data-lp-villa={villa.id}>
       <LpSnapGallery
@@ -649,7 +649,7 @@ function LpVillaSolo({ page, villa, onOpen }: { page: LpPageConfig; villa: LpVil
 }
 
 export function LpVillas({ page, section, onOpen }: SectionProps<"villas"> & { onOpen: LpOpenVilla }) {
-  const cols = { 1: "", 2: "sm:grid-cols-2" }[page.villas.length] ?? "sm:grid-cols-2 lg:grid-cols-3";
+  const cols = { 1: "", 2: "sm:grid-cols-2", 4: "sm:grid-cols-2" }[page.villas.length] ?? "sm:grid-cols-2 lg:grid-cols-3";
   return (
     <section id="villas" className={`scroll-mt-20 bg-[var(--lp-paper)] ${lpSection} pt-12 lg:pt-16`} data-lp-section="villas">
       <div className={lpContainer}>

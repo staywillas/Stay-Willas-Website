@@ -99,7 +99,7 @@ export function LpIcon({ emoji, className = "" }: { emoji: string; className?: s
 const TAG_ICONS: Record<string, LucideIcon> = {
   "Private pool": WavesLadder, "Covered pool": WavesLadder, "Jacuzzi in room": Bath,
   "Valley view": Binoculars, "Mountain view": Mountain, "Mountain views": Mountain,
-  "Lawn": Trees, "Lawn & gazebo": Trees, "BBQ": Flame, "Bonfire": FlameKindling,
+  "Lawn": Trees, "Lawn & gazebo": Trees, "Gazebo": Trees, "1.5-acre estate": Trees, "BBQ": Flame, "Bonfire": FlameKindling,
   "Pet-friendly": PawPrint, "Games room": Dices,
   "Big groups": Users, "Couples": Heart, "Celebrations": PartyPopper,
 };
