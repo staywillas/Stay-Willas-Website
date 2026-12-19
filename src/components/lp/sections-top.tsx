@@ -381,6 +381,9 @@ export function LpSelector({ section }: SectionProps<"selector">) {
     const el = document.getElementById(target);
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A villa card can sit off to the side in the villa slider.
+    const track = el.closest<HTMLElement>("[data-lp-track]");
+    if (track) track.scrollTo({ left: track.scrollLeft + el.getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: reduce ? "instant" : "smooth" });
     if (lenis) lenis.scrollTo(el, { offset: -80, immediate: reduce });
     else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 
@@ -446,9 +449,9 @@ export function LpVillaCard({ page, villa, onOpen }: { page: LpPageConfig; villa
   const [ribbon, ...restTags] = villa.tags;
   const position = page.villas.indexOf(villa) + 1;
   // The WhatsApp label only fits in the wide two-up desktop layout; elsewhere the button is the 48px glyph.
-  const tight = page.villas.length === 3;
-  // Two or four villas: on desktop each card is half the page, with a strip of more photos and the price beside the name.
-  const duo = page.villas.length % 2 === 0;
+  const tight = page.villas.length > 2;
+  // Two villas: on desktop each card is half the page, with a strip of more photos and the price beside the name.
+  const duo = page.villas.length === 2;
   return (
     <article id={villa.id} className="group/card flex scroll-mt-20 flex-col" data-lp-villa={villa.id}>
       <LpSnapGallery
@@ -648,13 +651,63 @@ function LpVillaSolo({ page, villa, onOpen }: { page: LpPageConfig; villa: LpVil
   );
 }
 
+/** Four or more villas: the same cards in a side-scrolling row (2 in view on tablets, 3 on PC). Phones stack them. */
+function useVillaSlider() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const start = el.scrollLeft < 8;
+      const end = el.scrollLeft > el.scrollWidth - el.clientWidth - 8;
+      setEdge((now) => (now.start === start && now.end === end ? now : { start, end }));
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  const move = (direction: 1 | -1) => {
+    const el = ref.current;
+    const [first, second] = el?.children ?? [];
+    if (!el || !second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: direction * step, behavior: reduce ? "instant" : "smooth" });
+  };
+  return { ref, edge, move };
+}
+
+const sliderArrow = `grid size-11 place-items-center rounded-xs border border-[var(--lp-line-strong)] text-[var(--lp-ink)] transition-colors duration-200 hover:border-[var(--lp-ink)] aria-disabled:cursor-default aria-disabled:border-[var(--lp-line)] aria-disabled:text-[var(--lp-ink)]/30 motion-reduce:transition-none ${lpFocus}`;
+
 export function LpVillas({ page, section, onOpen }: SectionProps<"villas"> & { onOpen: LpOpenVilla }) {
-  const cols = { 1: "", 2: "sm:grid-cols-2", 4: "sm:grid-cols-2" }[page.villas.length] ?? "sm:grid-cols-2 lg:grid-cols-3";
+  const { ref, edge, move } = useVillaSlider();
+  const slider = page.villas.length > 3;
+  const layout = slider
+    // The padding (undone by the margin) leaves room for the highlight ring, which the scroll box would cut off.
+    ? `grid gap-y-14 sm:-mx-3 sm:-mb-3 sm:flex sm:snap-x sm:snap-mandatory sm:scroll-px-3 sm:gap-x-8 sm:overflow-x-auto sm:overscroll-x-contain sm:px-3 sm:pb-3 sm:pt-3 lg:gap-x-10 sm:*:w-[calc((100%-2rem)/2)] sm:*:shrink-0 sm:*:snap-start lg:*:w-[calc((100%-5rem)/3)] mt-8 sm:mt-5 lg:mt-9 ${noScrollbar}`
+    : `mt-8 grid gap-y-14 sm:gap-x-8 lg:mt-12 lg:gap-x-10 ${{ 1: "", 2: "sm:grid-cols-2" }[page.villas.length] ?? "sm:grid-cols-2 lg:grid-cols-3"}`;
   return (
     <section id="villas" className={`scroll-mt-20 bg-[var(--lp-paper)] ${lpSection} pt-12 lg:pt-16`} data-lp-section="villas">
       <div className={lpContainer}>
-        <h2 className={lpH2}>{section.heading}</h2>
-        <div className={`mt-8 grid gap-y-14 sm:gap-x-8 lg:mt-12 lg:gap-x-10 ${cols}`}>
+        <div className="flex items-end justify-between gap-6">
+          <h2 className={lpH2}>{section.heading}</h2>
+          {slider && (
+            <div className="hidden shrink-0 gap-2 sm:flex">
+              <button type="button" onClick={() => move(-1)} aria-disabled={edge.start} aria-label="Previous villas" className={sliderArrow}>
+                <ChevronLeft size={20} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => move(1)} aria-disabled={edge.end} aria-label="Next villas" className={sliderArrow}>
+                <ChevronRight size={20} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+        <div ref={ref} data-lp-track={slider || undefined} className={layout}>
           {page.villas.length === 1 ? (
             <LpVillaSolo page={page} villa={page.villas[0]} onOpen={onOpen} />
           ) : (
