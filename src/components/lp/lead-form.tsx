@@ -87,7 +87,7 @@ function FieldShell({ id, label, error, children }: { id: string; label: string;
 }
 
 /**
- * The 3-field lead form (dates, guests, mobile) used in the hero, the final CTA
+ * The lead form (dates, guests, mobile, optional name) used in the hero, the final CTA
  * and the villa popup. Karjat adds optional occasion chips. On success it fires
  * the lead conversion, stores the details for the thank-you page in
  * sessionStorage ("lp:lead") and navigates to /lp/thank-you?from={slug}.
@@ -115,6 +115,7 @@ export default function LeadForm({
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("");
   const [occasion, setOccasion] = useState("");
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [attempted, setAttempted] = useState(false);
@@ -171,7 +172,8 @@ export default function LeadForm({
     setSubmitting(true);
     try {
       const result = await sendLpLead({
-        name: `${page.leadLabel} ad lead`,
+        // The server drops < and > too. Without a name the lead is still labelled with its page in the admin and emails.
+        name: name.replace(/[<>]/g, "").replace(/\s+/g, " ").trim() || `${page.leadLabel} ad lead`,
         phone: `+91 ${digits}`,
         villaName: villaName || `${page.leadLabel} ${page.villas.length === 1 ? "villa" : "villas"} (landing page)`,
         checkIn,
@@ -231,7 +233,7 @@ export default function LeadForm({
   const describedBy = (field: Field) => (errors[field] ? `${ids[field]}-err` : undefined);
   // Empty date / select values read as placeholders.
   const empty = (value: string) => (value ? "" : "text-[var(--lp-muted)]!");
-  // Hero card on desktop: the two ledger rows split into four.
+  // Hero card on desktop: one field per row.
   const stack = stackOnDesktop ? "lg:grid-cols-1 lg:divide-x-0 lg:divide-y" : "";
   const row2 = `${lpLedgerRow} grid-cols-2 ${stack}`;
   const row3 = `${lpLedgerRow} grid-cols-[2fr_3fr] ${stack}`;
@@ -357,6 +359,21 @@ export default function LeadForm({
           </select>
           <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" className="pointer-events-none absolute right-3 top-[34px] -translate-y-1/2 text-[var(--lp-muted)]" />
         </FieldShell>
+        <FieldShell id={`${idPrefix}-name`} label="Name (optional)">
+          <input
+            id={`${idPrefix}-name`}
+            type="text"
+            autoComplete="name"
+            autoCapitalize="words"
+            maxLength={60}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={lpInput}
+          />
+        </FieldShell>
+      </div>
+
+      <div className={lpLedgerRow}>
         <FieldShell id={ids.phone} label="Mobile number" error={errors.phone}>
           <span aria-hidden="true" className="pointer-events-none absolute left-3 top-6 text-base leading-[26px] text-[var(--lp-muted)]">+91</span>
           <input

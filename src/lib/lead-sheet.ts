@@ -7,6 +7,7 @@
 
 export type SheetLead = {
   page: string;
+  name?: string;
   phone: string;
   checkIn?: string | Date;
   checkOut?: string | Date;
@@ -45,6 +46,7 @@ export async function sendLeadToSheet(lead: SheetLead): Promise<void> {
       body: JSON.stringify({
         secret,
         page: lead.page,
+        name: lead.name ?? "",
         phone: lead.phone,
         checkIn: day(lead.checkIn),
         checkOut: day(lead.checkOut),

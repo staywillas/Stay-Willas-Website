@@ -235,6 +235,7 @@ export async function captureBookingLead(data: {
     const sheetCopy = lpSlug
       ? sendLeadToSheet({
           page: lpSlug,
+          name,
           phone,
           checkIn: data.checkIn,
           checkOut: data.checkOut,

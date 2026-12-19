@@ -7,6 +7,7 @@ import { STATION_ROUTES } from "@/data/lp/station-routes";
 import type { LpSection, LpSlug } from "@/data/lp/types";
 import { trackLpScrollDepth } from "@/lib/lp-tracking";
 import { LP_THEME, lpRoot } from "./lp-ui";
+import ChatBubble from "./chat-bubble";
 import LpHeaderRail from "./header-rail";
 import { LpHero, LpSelector, LpStickyBar, LpVillas, type LpOpenVilla } from "./sections-top";
 import {
@@ -76,6 +77,7 @@ export default function LpPage({ slug }: { slug: LpSlug }) {
       <main>{page.sections.map(renderSection)}</main>
       <LpFooter slug={slug} />
       <LpStickyBar page={page} onGetPrice={openForm} hidden={popup !== null} />
+      <ChatBubble />
       <VillaPopup
         page={page}
         state={popup}

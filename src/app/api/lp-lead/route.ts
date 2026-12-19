@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { captureBookingLead } from "@/app/actions/inquiry";
 
-const text = (value: unknown, max: number) => (typeof value === "string" ? value.slice(0, max) : undefined);
+/** Text from the form. The lead email puts it into HTML as it is, so < and > are taken out here. */
+const text = (value: unknown, max: number) => (typeof value === "string" ? value.replace(/[<>]/g, "").slice(0, max) : undefined);
 
 /** True when the browser says the request came from this site (server actions have the same check built in). */
 function isSameOrigin(request: Request) {
