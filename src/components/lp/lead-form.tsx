@@ -8,7 +8,7 @@ import { sendLpLead } from "./send-lead";
 import { LP_CONTACT } from "@/data/lp/shared";
 import { getLpPage } from "@/data/lp";
 import type { LpSlug } from "@/data/lp/types";
-import { getLpAttribution, trackLpLead } from "@/lib/lp-tracking";
+import { getLpAttribution, lpLeadSent, trackLpLead } from "@/lib/lp-tracking";
 import { WhatsAppLink } from "./lp-links";
 import {
   WhatsAppGlyph,
@@ -125,6 +125,10 @@ export default function LeadForm({
   const mountedAt = useRef(0);
   useEffect(() => {
     mountedAt.current = Date.now();
+    // Coming back from the thank-you page can restore this page as it was left, with the button still busy.
+    const onShow = (event: PageTransitionEvent) => event.persisted && setSubmitting(false);
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
   }, []);
 
   const today = localDate();
@@ -192,9 +196,10 @@ export default function LeadForm({
         return;
       }
 
-      // The conversion fires here, on submit; the thank-you page does not fire it again.
+      // Our own lead events fire here, on submit; the thank-you page does not fire them again.
       // Ignored (spam) and duplicate submissions still reach thank-you but don't count again.
-      if (result.leadId && !result.ignored && !result.duplicate) trackLpLead(slug, result.leadId);
+      const isNewLead = Boolean(result.leadId && !result.ignored && !result.duplicate);
+      if (result.leadId && isNewLead) trackLpLead(slug, result.leadId);
       const stored: LpStoredLead = {
         slug,
         checkIn,
@@ -209,7 +214,14 @@ export default function LeadForm({
       } catch {
         // Storage blocked (private mode): the thank-you page shows its generic version.
       }
-      router.push(`/lp/thank-you?from=${slug}`);
+      const thankYou = `/lp/thank-you?from=${slug}`;
+      if (isNewLead) {
+        // Full page load: the Google tag's own settings count a lead only when the thank-you page really loads.
+        await lpLeadSent();
+        window.location.assign(thankYou);
+      } else {
+        router.push(thankYou);
+      }
     } catch {
       setFailed(true);
       setSubmitting(false);

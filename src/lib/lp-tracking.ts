@@ -1,18 +1,6 @@
 import type { LeadAttribution } from "@/lib/angle-house-measurement";
 import type { LpSlug } from "@/data/lp/types";
 
-/**
- * Google Ads conversions for the /lp ad landing pages.
- * Each page gets its own conversion actions, per the wireframe doc. The labels
- * below are placeholders until the conversion actions are created in Google Ads.
- */
-const ADS_ACCOUNT = "AW-18249597691";
-const CONVERSION_LABELS: Record<LpSlug, { lead: string; whatsapp: string; call: string }> = {
-  "villas-in-lonavala": { lead: "TODO_LONAVALA_LEAD", whatsapp: "TODO_LONAVALA_WHATSAPP", call: "TODO_LONAVALA_CALL" },
-  "villas-near-karjat": { lead: "TODO_KARJAT_LEAD", whatsapp: "TODO_KARJAT_WHATSAPP", call: "TODO_KARJAT_CALL" },
-  "villas-in-igatpuri": { lead: "TODO_IGATPURI_LEAD", whatsapp: "TODO_IGATPURI_WHATSAPP", call: "TODO_IGATPURI_CALL" },
-};
-
 type Gtag = (...args: unknown[]) => void;
 type AnalyticsWindow = Window & { dataLayer?: IArguments[]; gtag?: Gtag };
 
@@ -27,15 +15,6 @@ function googleTag(...args: unknown[]) {
     };
   }
   browser.gtag(...args);
-}
-
-function sendConversion(slug: LpSlug, kind: "lead" | "whatsapp" | "call", transactionId?: string) {
-  const label = CONVERSION_LABELS[slug][kind];
-  if (label.startsWith("TODO")) return;
-  googleTag("event", "conversion", {
-    send_to: `${ADS_ACCOUNT}/${label}`,
-    ...(transactionId ? { transaction_id: transactionId } : {}),
-  });
 }
 
 type Fbq = (...args: unknown[]) => void;
@@ -61,19 +40,29 @@ function metaPixel(event: "Lead" | "Contact", params: Record<string, string>, ev
 
 export function trackLpLead(slug: LpSlug, leadId: string) {
   googleTag("event", "generate_lead", { lp: slug, transaction_id: leadId });
-  sendConversion(slug, "lead", leadId);
   metaPixel("Lead", { lp: slug }, leadId);
+}
+
+/**
+ * Resolves once the lead events have had time to leave, so the page can be unloaded: waits for the Google tag and
+ * the Meta Pixel to be loaded (1.5 s at most; a visitor blocking them shouldn't wait longer), then 300 ms to send.
+ */
+export async function lpLeadSent() {
+  const pause = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+  const browser = window as Window & { google_tag_manager?: unknown; fbq?: Fbq & { callMethod?: unknown } };
+  for (let waited = 0; waited < 1500 && !(browser.google_tag_manager && browser.fbq?.callMethod); waited += 100) {
+    await pause(100);
+  }
+  await pause(300);
 }
 
 export function trackLpWhatsApp(slug: LpSlug, surface: string) {
   googleTag("event", "lp_whatsapp_click", { lp: slug, surface });
-  sendConversion(slug, "whatsapp");
   metaPixel("Contact", { lp: slug, contact_method: "whatsapp", surface });
 }
 
 export function trackLpCall(slug: LpSlug, surface: string) {
   googleTag("event", "lp_call_click", { lp: slug, surface });
-  sendConversion(slug, "call");
   metaPixel("Contact", { lp: slug, contact_method: "call", surface });
 }
 
