@@ -21,17 +21,12 @@ const subscribeMotion = (onChange: () => void) => {
 };
 const canMove = () => !window.matchMedia(REDUCED).matches && typeof Element.prototype.animate === "function";
 
-/** Five stars, filled to match `rating` (e.g. 4.3 fills the fifth star 30%). */
-function Stars({ className = "", size = 14, rating = 5 }: { className?: string; size?: number; rating?: number }) {
+/** Every review shown on these pages is a 5-star one. */
+function Stars({ size }: { size: number }) {
   return (
-    <span aria-hidden="true" className={`flex gap-0.5 ${className}`}>
+    <span aria-hidden="true" className="flex gap-0.5">
       {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className="relative shrink-0" style={{ width: size, height: size }}>
-          <Star size={size} fill="currentColor" strokeWidth={0} className="absolute inset-0 text-[var(--lp-line-strong)]/40" />
-          <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: size * Math.min(1, Math.max(0, rating - i)) }}>
-            <Star size={size} fill="currentColor" strokeWidth={0} className="max-w-none text-[var(--lp-gold)]" />
-          </span>
-        </span>
+        <Star key={i} size={size} fill="currentColor" strokeWidth={0} className="shrink-0 text-[var(--lp-gold)]" />
       ))}
     </span>
   );
@@ -78,7 +73,6 @@ function ReviewCard({ review }: { review: LpReview }) {
 type Props = { page: LpPageConfig; section: Extract<LpSection, { type: "reviews" }> };
 
 export function LpReviews({ section }: Props) {
-  const heading = section.heading.replace(/^⭐\s*/u, "");
   const columns = toColumns(section.reviews);
 
   // False on the server, so without JS (or with reduced motion) the row is a plain scroller.
@@ -202,11 +196,7 @@ export function LpReviews({ section }: Props) {
   return (
     <section id="reviews" className="scroll-mt-11 bg-[var(--lp-sunk)] py-16 lg:py-24" data-lp-section="reviews">
       <div className={lpContainer}>
-        <Stars size={20} rating={parseFloat(heading) || 5} className="justify-center" />
-        <h2 className={`mt-4 text-center ${lpH2}`}>
-          <span className="block">What our guests say</span>{" "}
-          <span className="block text-balance text-[var(--lp-accent)]">{heading}</span>
-        </h2>
+        <h2 className={`text-center ${lpH2}`}>{section.heading}</h2>
       </div>
       <div className="relative mt-6 lg:mt-10">
         <div

@@ -18,7 +18,8 @@ export const villasInLonavala: LpPageConfig = {
     h1: "Private Pool & Jacuzzi Villas in Lonavala",
     subheading:
       "For couples, families and big groups · From ₹4,999/night · 2 hrs from Mumbai, 1.5 hrs from Pune",
-    photos: [villas[0].photos[0], villas[1].photos[0], villas[2].photos[0]],
+    // Grand X first, then The Angle House and Willow Peak.
+    photos: [villas[2].photos[0], villas[0].photos[0], villas[1].photos[0]],
     trustChips: ["⭐ 4.3 on Google", "Verified homes", "Book direct, 0% platform fee", "Caretaker on site"],
   },
   form: {
@@ -65,7 +66,7 @@ export const villasInLonavala: LpPageConfig = {
     },
     {
       type: "reviews",
-      heading: "⭐ 4.3 from 69 Google reviews across 2 villas",
+      heading: "What our guests say",
       // Source: Angle House and Willow Peak Google Business Profiles, owner screenshots, 2026-12-19 (all six are 5-star).
       // Guests' own wording; "…" marks a cut.
       reviews: [

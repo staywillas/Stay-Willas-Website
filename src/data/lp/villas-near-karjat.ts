@@ -23,8 +23,9 @@ export const villasNearKarjat: LpPageConfig = {
     // Kept apart from the card photos (shared.ts) and the promo photo so no photo shows twice.
     // The sunset photo is cropped above the logo in its corner, which the hero would cut in half.
     photos: [
+      { src: canopyCrestPhotos.poolDay.src, alt: canopyCrestPhotos.poolDay.alt },
       { src: "/assets/lp/nieevant-sunset.webp", alt: nieevantPhotos.sunset.alt },
-      ...[canopyCrestPhotos.poolDay, canopyCrestPhotos.valley].map(({ src, alt }) => ({ src, alt })),
+      { src: canopyCrestPhotos.valley.src, alt: canopyCrestPhotos.valley.alt },
     ],
     trustChips: ["⭐ Canopy Crest 4.6 on Google", "~2 hrs from Mumbai", "Book direct, 0% platform fee", "Caretaker on site"],
   },
@@ -89,7 +90,7 @@ export const villasNearKarjat: LpPageConfig = {
     },
     {
       type: "reviews",
-      heading: "⭐ 4.6 from 15 Google reviews of Canopy Crest",
+      heading: "What our guests say",
       // Source: Canopy Crest Google Business Profile, owner screenshots, 2026-12-19 (all six are 5-star).
       // Guests' own wording; "…" marks a cut.
       reviews: [
