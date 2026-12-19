@@ -40,7 +40,7 @@ export type LpStoredLead = {
   phoneMasked: string;
 };
 
-type Field = "checkIn" | "checkOut" | "guests" | "phone";
+type Field = "checkIn" | "checkOut" | "guests" | "name" | "phone";
 type Errors = Partial<Record<Field, string>>;
 
 /** Today's date in the visitor's time zone, as yyyy-mm-dd (toISOString would give the UTC date). */
@@ -55,11 +55,16 @@ function cleanPhone(value: string) {
   return value.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
 }
 
+/** The server drops < and > too, because the lead email is HTML. */
+function cleanName(value: string) {
+  return value.replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+}
+
 function maskPhone(digits: string) {
   return `+91 ${digits.slice(0, 2)}••• ••${digits.slice(7)}`;
 }
 
-function validate(values: { checkIn: string; checkOut: string; guests: string; phone: string }): Errors {
+function validate(values: { checkIn: string; checkOut: string; guests: string; name: string; phone: string }): Errors {
   const errors: Errors = {};
   if (!values.checkIn) errors.checkIn = "Pick your check-in date";
   // The picker's min doesn't stop typed dates.
@@ -67,6 +72,8 @@ function validate(values: { checkIn: string; checkOut: string; guests: string; p
   if (!values.checkOut) errors.checkOut = "Pick your check-out date";
   else if (values.checkIn && values.checkOut <= values.checkIn) errors.checkOut = "Check-out must be after check-in";
   if (!values.guests) errors.guests = "Choose the number of guests";
+  // One letter in any script is enough; digits or symbols alone are not a name.
+  if (!/\p{L}/u.test(cleanName(values.name))) errors.name = "Enter your name";
   const digits = cleanPhone(values.phone);
   if (digits.length !== 10) errors.phone = "Enter a 10-digit mobile number";
   else if (!/^[6-9]/.test(digits)) errors.phone = "Enter a valid Indian mobile number";
@@ -87,7 +94,7 @@ function FieldShell({ id, label, error, children }: { id: string; label: string;
 }
 
 /**
- * The lead form (dates, guests, mobile, optional name) used in the hero, the final CTA
+ * The lead form (dates, guests, name, mobile) used in the hero, the final CTA
  * and the villa popup. Karjat adds optional occasion chips. On success it fires
  * the lead conversion, stores the details for the thank-you page in
  * sessionStorage ("lp:lead") and navigates to /lp/thank-you?from={slug}.
@@ -138,12 +145,13 @@ export default function LeadForm({
     checkIn: `${idPrefix}-in`,
     checkOut: `${idPrefix}-out`,
     guests: `${idPrefix}-guests`,
+    name: `${idPrefix}-name`,
     phone: `${idPrefix}-phone`,
   } satisfies Record<Field, string>;
 
   // After the first submit, re-validate as the visitor fixes things.
-  const update = (next: Partial<{ checkIn: string; checkOut: string; guests: string; phone: string }>) => {
-    const values = { checkIn, checkOut, guests, phone, ...next };
+  const update = (next: Partial<Record<Field, string>>) => {
+    const values = { checkIn, checkOut, guests, name, phone, ...next };
     if (attempted) setErrors(validate(values));
   };
 
@@ -160,7 +168,7 @@ export default function LeadForm({
     if (submitting) return;
     setAttempted(true);
     setFailed(false);
-    const found = validate({ checkIn, checkOut, guests, phone });
+    const found = validate({ checkIn, checkOut, guests, name, phone });
     setErrors(found);
     const firstBad = (Object.keys(ids) as Field[]).find((key) => found[key]);
     if (firstBad) {
@@ -172,8 +180,7 @@ export default function LeadForm({
     setSubmitting(true);
     try {
       const result = await sendLpLead({
-        // The server drops < and > too. Without a name the lead is still labelled with its page in the admin and emails.
-        name: name.replace(/[<>]/g, "").replace(/\s+/g, " ").trim() || `${page.leadLabel} ad lead`,
+        name: cleanName(name),
         phone: `+91 ${digits}`,
         villaName: villaName || `${page.leadLabel} ${page.villas.length === 1 ? "villa" : "villas"} (landing page)`,
         checkIn,
@@ -359,16 +366,22 @@ export default function LeadForm({
           </select>
           <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" className="pointer-events-none absolute right-3 top-[34px] -translate-y-1/2 text-[var(--lp-muted)]" />
         </FieldShell>
-        <FieldShell id={`${idPrefix}-name`} label="Name (optional)">
+        <FieldShell id={ids.name} label="Name" error={errors.name}>
           <input
-            id={`${idPrefix}-name`}
+            id={ids.name}
             type="text"
             autoComplete="name"
             autoCapitalize="words"
             maxLength={60}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              update({ name: e.target.value });
+            }}
+            aria-invalid={!!errors.name}
+            aria-describedby={describedBy("name")}
             className={lpInput}
+            required
           />
         </FieldShell>
       </div>
