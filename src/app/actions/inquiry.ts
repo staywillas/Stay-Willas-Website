@@ -6,6 +6,7 @@ import { requireAdminSession } from "@/lib/session";
 import { sendAdminLeadNotification } from "@/lib/lead-notifications";
 import { format } from "date-fns";
 import type { LeadAttribution } from "@/lib/angle-house-measurement";
+import { sendLeadToSheet } from "@/lib/lead-sheet";
 
 export async function submitInquiry(formData: {
   name: string;
@@ -81,6 +82,31 @@ export async function submitInquiry(formData: {
   }
 }
 
+export type CaptureBookingLeadResult =
+  | {
+      success: true;
+      /** Null when the submission was silently ignored as spam: do not fire a conversion. */
+      leadId: string | null;
+      /** Honeypot filled or submitted too fast: nothing was saved or emailed. */
+      ignored?: true;
+      /** Same phone already sent a lead recently: leadId is that earlier lead; do not fire a conversion. */
+      duplicate?: true;
+      error?: undefined;
+    }
+  | { success: false; error: string; leadId?: undefined };
+
+/** Submissions faster than this after the form mounted are treated as bots. */
+const LP_MIN_FILL_MS = 3000;
+const LP_DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
+const LP_DAILY_WINDOW_MS = 24 * 60 * 60 * 1000;
+const LP_DAILY_CAP = 5;
+
+/** 10-digit Indian mobile (starts 6-9) after stripping +91 / 0, else null. */
+function normaliseIndianMobile(value: string) {
+  const digits = value.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
+  return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+}
+
 /**
  * Automatically captures a booking lead when a user submits their contact info or reserves for any villa
  */
@@ -98,7 +124,9 @@ export async function captureBookingLead(data: {
   addOns?: string[];
   message?: string;
   attribution?: LeadAttribution;
-}) {
+  /** Spam signals from the /lp form; only checked for /lp/ leads. */
+  spam?: { honeypot?: string; elapsedMs?: number };
+}): Promise<CaptureBookingLeadResult> {
   try {
     const name = (data.name || "").trim().slice(0, 100);
     const phone = (data.phone || "").trim().slice(0, 30);
@@ -131,8 +159,46 @@ export async function captureBookingLead(data: {
           .join(" | ")
       : "";
     const isKhopoliAdsLead = attribution?.landingPath === "/ads/khopoli";
-    const sourceLabel = isKhopoliAdsLead ? "Lead source: Ads/khopoli. " : "";
-    const baseMessage = data.message || `Direct Booking Lead for ${villaName}.${datesDetail}${guestsDetail}${priceDetail}`;
+    // /lp/<slug> Google Ads landing pages: label the source and wait for the email (see below).
+    const lpSlug = attribution?.landingPath?.match(/^\/lp\/([a-z0-9-]+)/)?.[1];
+    const isAdsLead = isKhopoliAdsLead || Boolean(lpSlug);
+    const sourceLabel = isKhopoliAdsLead ? "Lead source: Ads/khopoli. " : lpSlug ? `Lead source: Ads LP ${lpSlug}. ` : "";
+
+    // Spam protection for /lp/ ad leads. Bots get a success-looking answer and learn nothing.
+    if (lpSlug) {
+      const honeypot = (data.spam?.honeypot || "").trim();
+      const elapsedMs = Number(data.spam?.elapsedMs);
+      if (honeypot || !Number.isFinite(elapsedMs) || elapsedMs < LP_MIN_FILL_MS) {
+        console.warn(`Ignored /lp/${lpSlug} lead: ${honeypot ? "honeypot filled" : "submitted too fast"}.`);
+        return { success: true, leadId: null, ignored: true };
+      }
+
+      const mobile = normaliseIndianMobile(phone);
+      if (!mobile) {
+        return { success: false, error: "Enter a valid 10-digit Indian mobile number." };
+      }
+
+      // LP leads are stored as "+91 <10 digits>"; match on the last 10 digits.
+      const now = Date.now();
+      const recent = await prisma.inquiry.findMany({
+        where: {
+          type: "BOOKING_LEAD",
+          phone: { endsWith: mobile },
+          createdAt: { gte: new Date(now - LP_DAILY_WINDOW_MS) },
+        },
+        select: { id: true, createdAt: true },
+        orderBy: { createdAt: "desc" },
+        take: LP_DAILY_CAP,
+      });
+      const latest = recent[0];
+      if (latest && (latest.createdAt.getTime() > now - LP_DUPLICATE_WINDOW_MS || recent.length >= LP_DAILY_CAP)) {
+        return { success: true, leadId: latest.id, duplicate: true };
+      }
+    }
+
+    // /lp/ messages carry only the page, form and occasion, so add the dates, guests and villa for the admin list.
+    const lpDetail = lpSlug && data.message ? `${datesDetail}${guestsDetail}${villaName ? ` | Villa: ${villaName}` : ""}` : "";
+    const baseMessage = data.message ? `${data.message}${lpDetail}` : `Direct Booking Lead for ${villaName}.${datesDetail}${guestsDetail}${priceDetail}`;
     const storedMessage = `${sourceLabel}${baseMessage}${sourceDetail ? ` | Attribution: ${sourceDetail}` : ""}`.slice(0, 2000);
 
     const inquiry = await prisma.inquiry.create({
@@ -162,18 +228,39 @@ export async function captureBookingLead(data: {
       message: storedMessage,
     });
 
-    if (isKhopoliAdsLead) {
+    // /lp/ leads also go to the Google Sheet (no-op until its env vars are set). Runs alongside the email.
+    const sheetCopy = lpSlug
+      ? sendLeadToSheet({
+          page: lpSlug,
+          phone,
+          checkIn: data.checkIn,
+          checkOut: data.checkOut,
+          guests: data.guests,
+          villa: villaName,
+          message: data.message,
+          utmSource: attribution?.utmSource,
+          utmMedium: attribution?.utmMedium,
+          utmCampaign: attribution?.utmCampaign,
+          utmTerm: attribution?.utmTerm,
+          gclid: attribution?.gclid,
+          leadId: inquiry.id,
+        })
+      : Promise.resolve();
+
+    // Ad leads wait for the email so a serverless host can't freeze the function before it is sent.
+    if (isAdsLead) {
       try {
         const emailResult = await notification;
         if (!emailResult.success) {
-          console.error("Failed to send Ads/khopoli lead email to Stay Willas.");
+          console.error("Failed to send ads lead email to Stay Willas.");
         }
       } catch (err) {
-        console.error("Failed to dispatch Ads/khopoli lead email:", err);
+        console.error("Failed to dispatch ads lead email:", err);
       }
     } else {
       notification.catch(err => console.error("❌ Failed to dispatch booking gate lead email:", err));
     }
+    await sheetCopy;
 
     try {
       revalidatePath("/admin");
@@ -182,7 +269,7 @@ export async function captureBookingLead(data: {
     return { success: true, leadId: inquiry.id };
   } catch (error: any) {
     console.error("Failed to capture booking lead:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: error?.message || "Failed to capture booking lead" };
   }
 }
 
